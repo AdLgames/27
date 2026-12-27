@@ -3,12 +3,19 @@
     <div class="site-header__brand">
       <a href="{{ routes.root_url }}" class="brand-lockup">
         {%- if settings.logo != blank -%}
-          {%- capture logo_style -%}max-width: {{ settings.logo_max_width }}px; height: auto;{%- endcapture -%}
+          {%- assign logo_width = settings.logo_max_width | default: 160 -%}
+          {%- assign logo_height = logo_width | divided_by: settings.logo.aspect_ratio | round -%}
+          {%- assign logo_sizes = logo_width | append: 'px' -%}
+          {%- capture logo_style -%}max-width: {{ logo_width }}px; height: auto;{%- endcapture -%}
           {{
             settings.logo
             | image_url: width: 400
             | image_tag:
               widths: '160, 240, 320, 400',
+              sizes: logo_sizes,
+              width: logo_width,
+              height: logo_height,
+              loading: 'eager',
               style: logo_style,
               alt: shop.name
           }}

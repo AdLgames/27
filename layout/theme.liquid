@@ -56,13 +56,15 @@
     }
   {% endstyle %}
 
-  <script type="importmap">
-    {
-      "imports": {
-        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+  {%- if request.page_type == 'index' -%}
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+        }
       }
-    }
-  </script>
+    </script>
+  {%- endif -%}
 
   <script>
     window.studioConfig = {
