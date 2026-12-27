@@ -1,9 +1,12 @@
 {%- if section.settings.show_bar -%}
-  <div class="announcement-bar" role="region" aria-label="Announcement">
+  <div class="announcement-bar">
     <div class="container announcement-bar__inner">
       <p class="announcement-bar__text">
         {%- if section.settings.link != blank -%}
-          <a href="{{ section.settings.link }}">{{ section.settings.text }}</a>
+          <a href="{{ section.settings.link }}" class="announcement-bar__link">
+            <span>{{ section.settings.text }}</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
         {%- else -%}
           {{ section.settings.text }}
         {%- endif -%}
@@ -26,7 +29,7 @@
       "type": "text",
       "id": "text",
       "label": "Announcement text",
-      "default": "28.5 mm London topographic watch dials for Seiko NH34, NH35 & NH38 builds"
+      "default": "Small-batch made to order — 28.5 mm London dials (£39.99) & matched hand-set bundles (£54.99)"
     },
     {
       "type": "url",

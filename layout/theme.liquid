@@ -11,6 +11,9 @@
 
   {% render 'seo-meta' %}
 
+  <link rel="alternate" type="text/markdown" title="27700 Studio Agent Reference" href="{{ shop.url }}/agents.md">
+  <link rel="alternate" type="text/plain" title="27700 Studio LLMs Reference" href="{{ shop.url }}/llms.txt">
+
   {{ 'base.css' | asset_url | stylesheet_tag: preload: true }}
 
   {%- liquid

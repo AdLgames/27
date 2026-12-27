@@ -114,8 +114,19 @@ a:focus-visible, button:focus-visible, summary:focus-visible, select:focus-visib
   font-family: var(--font-body);
   font-size: 0.8rem;
   font-weight: 500;
+  line-height: 1.35;
   letter-spacing: 0.01em;
 }
+.announcement-bar__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.announcement-bar__link:hover { opacity: 0.86; }
 
 .site-header {
   position: sticky; top: 0; z-index: 40;
@@ -474,9 +485,11 @@ html[data-lume="night"] .watch-studio__stage .mono-meta { color: #8AA1BD; }
 .site-footer__links { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 10px; }
 .site-footer__links a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .site-footer__bottom {
-  display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+  display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 12px;
   padding-top: 24px; border-top: 1px solid var(--color-border);
 }
+.site-footer__bottom p { margin: 0; }
+.site-footer__legal { font-size: 0.88rem; color: var(--color-muted); }
 
 /* Slide-Over Bag Drawer */
 .cart-drawer { position: fixed; inset: 0; z-index: 90; pointer-events: none; }
