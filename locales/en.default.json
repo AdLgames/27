@@ -53,6 +53,7 @@
       "drag_hint": "Drag to rotate 3D dial"
     },
     "contact": {
+      "required_note": "Fields marked with * are required.",
       "name_label": "Name",
       "name_placeholder": "Your name",
       "email_label": "Email address",

@@ -492,6 +492,7 @@ html[data-lume="night"] .watch-studio__stage .mono-meta { color: #8AA1BD; }
   padding: 28px;
 }
 .contact-form { display: grid; gap: 20px; }
+.contact-form__hint { margin: 0; font-size: 0.88rem; }
 .contact-form__row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .contact-form__field { display: grid; gap: 6px; }
 .contact-form__label {
@@ -757,5 +758,15 @@ html[data-lume="night"] .lume-indicator,
   .concierge-bar__label { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  html { scroll-behavior: auto; }
+  .cart-drawer,
+  .cart-drawer__backdrop,
+  .cart-drawer__panel,
+  .product-card__image,
+  .mobile-menu-toggle span,
+  .site-nav__caret,
+  .faq-item__icon::after,
+  .watch-studio,
+  .watch-studio__stage { transition: none; }
+  .product-card:hover .product-card__image { transform: none; }
 }

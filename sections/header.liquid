@@ -1,7 +1,7 @@
 <header class="site-header" role="banner">
   <div class="container site-header__inner">
     <div class="site-header__brand">
-      <a href="{{ routes.root_url }}" class="brand-lockup" aria-label="{{ shop.name | escape }}">
+      <a href="{{ routes.root_url }}" class="brand-lockup">
         {%- if settings.logo != blank -%}
           {%- capture logo_style -%}max-width: {{ settings.logo_max_width }}px; height: auto;{%- endcapture -%}
           {{
@@ -13,7 +13,7 @@
               alt: shop.name
           }}
         {%- else -%}
-          {% render 'seal-badge', size: 34 %}
+          {% render 'seal-badge', size: 34, decorative: true %}
           <span class="brand-lockup__text">
             <span class="brand-lockup__name">27700 Studio</span>
             <span class="brand-lockup__sub">{{ settings.brand_edition_label | default: 'London Watch Dials' }}</span>

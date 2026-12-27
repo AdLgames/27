@@ -18,10 +18,26 @@ const moneyFmt = (cents) => {
 
 const FOCUSABLE_SELECTOR = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
-// Mobile nav toggle with Escape, outside-click, and link-click dismiss (F20)
+// Mobile nav toggle & desktop dropdown dismiss (F20, A11)
 const menuBtn = document.getElementById('MobileMenuToggle');
 const siteNav = document.getElementById('SiteNav');
+const closeNavDropdowns = ({ except = null, restoreFocus = false } = {}) => {
+  if (!siteNav) return false;
+  let closed = false;
+  siteNav.querySelectorAll('.site-nav__dropdown[open]').forEach((detailsEl) => {
+    if (detailsEl === except) return;
+    detailsEl.removeAttribute('open');
+    closed = true;
+    if (restoreFocus) {
+      const summary = detailsEl.querySelector('summary');
+      if (summary) summary.focus();
+    }
+  });
+  return closed;
+};
+
 const closeMenu = ({ restoreFocus = false } = {}) => {
+  closeNavDropdowns();
   if (!menuBtn || !siteNav || !siteNav.classList.contains('is-open')) return;
   siteNav.classList.remove('is-open');
   menuBtn.setAttribute('aria-expanded', 'false');
@@ -29,21 +45,30 @@ const closeMenu = ({ restoreFocus = false } = {}) => {
   if (restoreFocus) menuBtn.focus();
 };
 
+if (siteNav) {
+  siteNav.querySelectorAll('.site-nav__dropdown').forEach((detailsEl) => {
+    detailsEl.addEventListener('toggle', () => {
+      if (detailsEl.open) closeNavDropdowns({ except: detailsEl });
+    });
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('.site-nav__dropdown')) closeNavDropdowns();
+    if (siteNav.classList.contains('is-open') && !e.target.closest('.site-header')) closeMenu();
+  });
+}
+
 if (menuBtn && siteNav) {
   menuBtn.addEventListener('click', () => {
     const open = siteNav.classList.toggle('is-open');
     menuBtn.setAttribute('aria-expanded', String(open));
     const nextLabel = open ? menuBtn.dataset.labelClose : menuBtn.dataset.labelOpen;
     if (nextLabel) menuBtn.setAttribute('aria-label', nextLabel);
+    if (!open) closeNavDropdowns();
   });
 
   siteNav.querySelectorAll('a').forEach((link) => {
     link.addEventListener('click', () => closeMenu());
-  });
-
-  document.addEventListener('click', (e) => {
-    if (!siteNav.classList.contains('is-open')) return;
-    if (!e.target.closest('.site-header')) closeMenu();
   });
 }
 
@@ -237,7 +262,7 @@ window.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') {
     if (drawer && drawer.classList.contains('is-open')) {
       closeDrawer();
-    } else {
+    } else if (!closeNavDropdowns({ restoreFocus: true })) {
       closeMenu({ restoreFocus: true });
     }
     return;
