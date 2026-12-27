@@ -74,6 +74,7 @@
           Bag (<span data-cart-count>{{ cart.item_count }}</span>)
         </a>
       {%- endif -%}
+      <span class="visually-hidden" id="CartCountStatus" aria-live="polite" aria-atomic="true"></span>
       <button
         type="button"
         class="mobile-menu-toggle"

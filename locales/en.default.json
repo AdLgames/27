@@ -42,7 +42,8 @@
       "checkout": "Proceed to checkout",
       "remove": "Remove",
       "continue_shopping": "Browse catalogue",
-      "taxes_and_shipping": "Shipping and taxes calculated at checkout."
+      "taxes_and_shipping": "Shipping and taxes calculated at checkout.",
+      "open_full_bag": "Open full bag page"
     },
     "header": {
       "cart_count": "Bag ({{ count }})"

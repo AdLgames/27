@@ -2,10 +2,7 @@
   <div class="cart-drawer__backdrop" data-cart-close></div>
   <div class="cart-drawer__panel">
     <div class="cart-drawer__header">
-      <div>
-        <p class="eyebrow">27700 Studio</p>
-        <h2 id="CartDrawerTitle" class="cart-drawer__title">{{ 'sections.cart.title' | t }}</h2>
-      </div>
+      <h2 id="CartDrawerTitle" class="cart-drawer__title">{{ 'sections.cart.title' | t }}</h2>
       <button type="button" class="btn-icon" data-cart-close data-cart-initial-focus aria-label="{{ 'general.accessibility.close' | t }}">&times;</button>
     </div>
     <div class="cart-drawer__body" id="CartDrawerBody" aria-live="polite" aria-busy="false">
@@ -18,7 +15,7 @@
       </div>
       <p class="cart-drawer__note">{{ 'sections.cart.taxes_and_shipping' | t }}</p>
       <a href="/checkout" class="btn btn--solid btn--full">{{ 'sections.cart.checkout' | t }}</a>
-      <a href="{{ routes.cart_url }}" class="btn btn--outline btn--full cart-drawer__view-cart">Open full bag page</a>
+      <a href="{{ routes.cart_url }}" class="btn btn--outline btn--full cart-drawer__view-cart">{{ 'sections.cart.open_full_bag' | t }}</a>
     </div>
   </div>
 </div>

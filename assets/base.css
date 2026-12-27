@@ -68,12 +68,12 @@ a:focus-visible, button:focus-visible, summary:focus-visible, select:focus-visib
 .muted-note { color: var(--color-muted); }
 .presale-caption {
   margin: 16px 0 0;
-  font-size: 0.84rem;
+  font-size: 0.88rem;
   color: var(--color-muted);
   border-left: 2px solid var(--color-border);
   padding-left: 12px;
 }
-.link-underline { text-decoration: underline; text-underline-offset: 3px; font-size: 0.85rem; }
+.link-underline { text-decoration: underline; text-underline-offset: 3px; font-size: 0.88rem; }
 
 /* Sharp Outlined Buttons */
 .btn {
@@ -98,7 +98,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, select:focus-visib
 .btn-icon {
   display: inline-flex; align-items: center; justify-content: center;
   background: transparent; border: 1px solid var(--color-control-border, #55595E);
-  min-width: 44px; min-height: 44px; font-size: 1.3rem; line-height: 1;
+  min-width: 44px; min-height: 44px; font-size: 1.2rem; line-height: 1;
   cursor: pointer; color: var(--color-ink); border-radius: 0;
 }
 .btn-icon:hover { border-color: var(--color-ink); }
@@ -145,11 +145,11 @@ a:focus-visible, button:focus-visible, summary:focus-visible, select:focus-visib
 .seal-badge { flex-shrink: 0; }
 .brand-lockup__text { display: flex; flex-direction: column; line-height: 1.15; min-width: 0; }
 .brand-lockup__name {
-  font-family: var(--font-heading); font-size: 0.98rem; font-weight: 600;
+  font-family: var(--font-heading); font-size: var(--text-base, 15px); font-weight: 600;
   letter-spacing: 0.03em;
 }
 .brand-lockup__sub {
-  font-family: var(--font-body); font-size: 0.74rem;
+  font-family: var(--font-body); font-size: 0.76rem;
   color: var(--color-muted); margin-top: 2px;
 }
 .site-nav__list { display: flex; gap: 26px; list-style: none; margin: 0; padding: 0; align-items: center; }
@@ -217,16 +217,16 @@ a:focus-visible, button:focus-visible, summary:focus-visible, select:focus-visib
   aspect-ratio: 1 / 1;
   max-height: 680px;
   width: 100%;
-  background: #EAE6DC;
+  background: var(--color-stage, #EAE6DC);
   border: 1px solid var(--color-border);
   overflow: hidden;
   transition: background-color 0.55s ease, border-color 0.55s ease;
 }
 html[data-lume="night"] .watch-studio__stage {
-  background: #070C14;
-  border-color: #1B293C;
+  background: var(--color-lume-ground, #070C14);
+  border-color: var(--color-lume-border, #1B293C);
 }
-html[data-lume="night"] .watch-studio__stage .mono-meta { color: #8AA1BD; }
+html[data-lume="night"] .watch-studio__stage .mono-meta { color: var(--color-lume-meta, #8AA1BD); }
 .watch-studio__canvas {
   width: 100%; height: 100%; display: block; cursor: grab; touch-action: none;
 }
@@ -238,7 +238,7 @@ html[data-lume="night"] .watch-studio__stage .mono-meta { color: #8AA1BD; }
 }
 .watch-studio__hud-top { top: 16px; }
 .watch-studio__hud-bottom { bottom: 16px; }
-.watch-studio__hud-top .mono-meta, .watch-studio__hud-bottom .mono-meta { font-size: 0.7rem; }
+.watch-studio__hud-top .mono-meta, .watch-studio__hud-bottom .mono-meta { font-size: 0.76rem; }
 
 .watch-studio__eyebrow-row { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
 .watch-studio__eyebrow-row .eyebrow { margin: 0; }
@@ -268,16 +268,16 @@ html[data-lume="night"] .watch-studio__stage .mono-meta { color: #8AA1BD; }
   color: var(--color-ink);
   border: 1px solid var(--color-control-border, #55595E);
   border-radius: 0;
-  font-family: var(--font-body); font-size: 0.84rem; font-weight: 500;
+  font-family: var(--font-body); font-size: 0.88rem; font-weight: 500;
   cursor: pointer;
   transition: border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease;
 }
 .studio-chip:hover { border-color: var(--color-ink); }
 .studio-chip.is-active { background: var(--color-ink); color: var(--color-accent-ink, #F7F5F0); border-color: var(--color-ink); }
-.swatch { width: 10px; height: 10px; border: 1px solid rgba(0,0,0,0.2); display: inline-block; }
-.swatch--brass { background: #B59451; }
-.swatch--copper { background: #A66341; }
-.swatch--steel { background: #C2C6CC; }
+.swatch { width: 10px; height: 10px; border: 1px solid var(--color-control-border, #55595E); display: inline-block; }
+.swatch--brass { background: var(--color-brass, #B59451); }
+.swatch--copper { background: var(--color-copper, #A66341); }
+.swatch--steel { background: var(--color-steel, #C2C6CC); }
 
 .watch-studio__pricing {
   display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
@@ -306,7 +306,7 @@ html[data-lume="night"] .watch-studio__stage .mono-meta { color: #8AA1BD; }
 }
 .product-card__media {
   position: relative; aspect-ratio: 1 / 1; overflow: hidden;
-  border-bottom: 1px solid var(--color-border); background: #EAE6DC;
+  border-bottom: 1px solid var(--color-border); background: var(--color-stage, #EAE6DC);
 }
 .product-card__image { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
 .product-card:hover .product-card__image { transform: scale(1.03); }
@@ -324,24 +324,24 @@ html[data-lume="night"] .watch-studio__stage .mono-meta { color: #8AA1BD; }
 /* Architectural SVG Dial Placeholder */
 .dial-placeholder {
   width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
-  position: relative; background: #EAE6DC; padding: 24px;
+  position: relative; background: var(--color-stage, #EAE6DC); padding: 24px;
 }
 .dial-placeholder--large { aspect-ratio: 1 / 1; border: 1px solid var(--color-border); }
 .dial-placeholder__svg { width: 82%; height: 82%; }
-.dial-placeholder__rim { fill: none; stroke: #222; stroke-width: 1.2; }
-.dial-placeholder__plate { fill: #C8AA6A; stroke: #181A1B; stroke-width: 0.8; }
-.dial-placeholder--copper .dial-placeholder__plate { fill: #BA7A57; }
-.dial-placeholder--steel .dial-placeholder__plate { fill: #C9CDD2; }
-.dial-placeholder--bundle .dial-placeholder__plate { fill: #0E2238; }
-.dial-placeholder__thames { fill: none; stroke: #0E2238; stroke-width: 11; stroke-linecap: round; opacity: 0.88; }
-.dial-placeholder--bundle .dial-placeholder__thames { stroke: #B59451; opacity: 0.9; }
-.dial-placeholder__index { stroke: #F7F5F0; stroke-width: 2.2; }
-.dial-placeholder__pinion { fill: #181A1B; stroke: #F7F5F0; stroke-width: 1; }
-.dial-placeholder__coord { font-family: var(--font-mono); font-size: 7px; letter-spacing: 0.08em; fill: #181A1B; }
-.dial-placeholder--bundle .dial-placeholder__coord { fill: #F7F5F0; }
+.dial-placeholder__rim { fill: none; stroke: var(--color-ink, #181A1B); stroke-width: 1.2; }
+.dial-placeholder__plate { fill: var(--color-brass, #B59451); stroke: var(--color-ink, #181A1B); stroke-width: 0.8; }
+.dial-placeholder--copper .dial-placeholder__plate { fill: var(--color-copper, #A66341); }
+.dial-placeholder--steel .dial-placeholder__plate { fill: var(--color-steel, #C2C6CC); }
+.dial-placeholder--bundle .dial-placeholder__plate { fill: var(--color-accent, #0E2238); }
+.dial-placeholder__thames { fill: none; stroke: var(--color-accent, #0E2238); stroke-width: 11; stroke-linecap: round; opacity: 0.88; }
+.dial-placeholder--bundle .dial-placeholder__thames { stroke: var(--color-brass, #B59451); opacity: 0.9; }
+.dial-placeholder__index { stroke: var(--color-accent-ink, #F7F5F0); stroke-width: 2.2; }
+.dial-placeholder__pinion { fill: var(--color-ink, #181A1B); stroke: var(--color-accent-ink, #F7F5F0); stroke-width: 1; }
+.dial-placeholder__coord { font-family: var(--font-mono); font-size: 7px; letter-spacing: 0.08em; fill: var(--color-ink, #181A1B); }
+.dial-placeholder--bundle .dial-placeholder__coord { fill: var(--color-accent-ink, #F7F5F0); }
 .dial-placeholder__tag {
   position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%);
-  font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.04em;
+  font-family: var(--font-mono); font-size: 0.76rem; letter-spacing: 0.04em;
   color: var(--color-muted); background: rgba(252, 251, 248, 0.92);
   padding: 4px 10px; border: 1px solid var(--color-border); white-space: nowrap;
 }
@@ -450,7 +450,7 @@ html[data-lume="night"] .watch-studio__stage .mono-meta { color: #8AA1BD; }
 /* Product Detail, Forms, Breadcrumbs, Cart */
 .breadcrumbs {
   display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-bottom: 24px;
-  font-family: var(--font-body); font-size: 0.84rem; line-height: 1.45;
+  font-family: var(--font-body); font-size: 0.88rem; line-height: 1.45;
   color: var(--color-muted); overflow-wrap: anywhere;
 }
 .breadcrumbs a { padding: 2px 0; }
@@ -460,7 +460,7 @@ html[data-lume="night"] .watch-studio__stage .mono-meta { color: #8AA1BD; }
 .product-detail__grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 56px; align-items: start; }
 .product-detail__media-frame { border: 1px solid var(--color-border); margin-bottom: 16px; background: var(--color-card, #FCFBF8); }
 .product-detail__title {
-  font-family: var(--font-heading); font-weight: 500; font-size: clamp(1.85rem, 2.8vw, 2.5rem);
+  font-family: var(--font-heading); font-weight: 500; font-size: clamp(1.85rem, 2.8vw, 2.65rem);
   line-height: 1.12; letter-spacing: -0.025em; margin: 0 0 14px;
 }
 .product-detail__price-row { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 12px; padding: 14px 0; border-top: 1px solid var(--color-border); border-bottom: 1px solid var(--color-border); margin-bottom: 20px; }
@@ -604,7 +604,7 @@ body.is-drawer-open { overflow: hidden; }
   display: flex; justify-content: space-between; align-items: center;
   padding: 20px 24px; border-bottom: 1px solid var(--color-border);
 }
-.cart-drawer__title { font-family: var(--font-heading); font-weight: 500; margin: 0; font-size: 1.35rem; letter-spacing: -0.02em; }
+.cart-drawer__title { font-family: var(--font-heading); font-weight: 500; margin: 0; font-size: 1.2rem; letter-spacing: -0.015em; }
 .cart-drawer__body { flex: 1; overflow-y: auto; padding: 20px 24px; }
 .cart-drawer__error {
   padding: 16px 20px;
@@ -719,13 +719,13 @@ html[data-lume="night"] .lume-indicator,
   .site-header .seal-badge { width: 28px; height: 28px; }
   .brand-lockup__name { font-size: 0.9rem; white-space: nowrap; }
   .brand-lockup__sub {
-    font-size: 0.7rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 140px;
+    font-size: 0.76rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 140px;
   }
   .site-header__actions { gap: 8px; }
   .site-nav { padding: 12px 18px 18px; }
   .watch-studio { padding: 32px 0 48px; }
   .watch-studio__hud-top, .watch-studio__hud-bottom { left: 12px; right: 12px; flex-wrap: wrap; gap: 4px 10px; }
-  .watch-studio__hud-top .mono-meta, .watch-studio__hud-bottom .mono-meta { font-size: 0.64rem; }
+  .watch-studio__hud-top .mono-meta, .watch-studio__hud-bottom .mono-meta { font-size: 0.76rem; }
   .breadcrumbs { font-size: 0.8rem; margin-bottom: 18px; gap: 4px 6px; }
   .breadcrumbs a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; }
   .empty-state { padding: 28px 20px; width: 100%; }

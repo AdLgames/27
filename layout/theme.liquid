@@ -39,6 +39,7 @@
       --color-header-bg: {{ settings.color_header_bg }};
       --color-header-ink: {{ settings.color_header_text }};
       --color-surface: {{ settings.color_surface }};
+      --color-stage: #EAE6DC;
       --color-muted: {{ settings.color_muted_text }};
       --color-border: {{ settings.color_border }};
       --color-control-border: {{ settings.color_muted_text }};
@@ -46,7 +47,10 @@
       --color-accent-ink: {{ settings.color_accent_text }};
       --color-brass: {{ settings.color_brass }};
       --color-copper: {{ settings.color_copper }};
+      --color-steel: #C2C6CC;
       --color-lume-ground: #070C14;
+      --color-lume-border: #1B293C;
+      --color-lume-meta: #8AA1BD;
       --color-lume-glow: #7BF5DF;
       --font-heading: {% if heading_font.system? %}"Helvetica Neue", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif{% else %}{{ heading_font.family }}, {{ heading_font.fallback_families }}{% endif %};
       --font-body: {% if body_font.system? %}"Helvetica Neue", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif{% else %}{{ body_font.family }}, {{ body_font.fallback_families }}{% endif %};

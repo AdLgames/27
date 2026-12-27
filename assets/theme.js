@@ -130,10 +130,20 @@ const drawer = document.getElementById('CartDrawer');
 const drawerPanel = drawer ? drawer.querySelector('.cart-drawer__panel') : null;
 const drawerBody = document.getElementById('CartDrawerBody');
 const drawerSubtotal = document.getElementById('CartDrawerSubtotal');
+const cartCountStatus = document.getElementById('CartCountStatus');
 let lastDrawerTrigger = null;
+let lastCartCount = (() => {
+  const firstCount = document.querySelector('[data-cart-count]');
+  return firstCount ? Number(firstCount.textContent || 0) : null;
+})();
 
 const updateCartCount = (count) => {
-  document.querySelectorAll('[data-cart-count]').forEach((el) => { el.textContent = String(count); });
+  const nextCount = Number(count || 0);
+  document.querySelectorAll('[data-cart-count]').forEach((el) => { el.textContent = String(nextCount); });
+  if (cartCountStatus && lastCartCount !== null && nextCount !== lastCartCount) {
+    cartCountStatus.textContent = `Bag updated: ${nextCount} ${nextCount === 1 ? 'item' : 'items'}.`;
+  }
+  lastCartCount = nextCount;
 };
 
 const renderDrawerError = (message) => {
