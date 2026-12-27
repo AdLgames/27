@@ -1,0 +1,43 @@
+<section class="section-band">
+  <div class="container">
+    {% render 'breadcrumbs' %}
+    <p class="eyebrow">Catalogue</p>
+    <h1 class="section-title">{{ 'general.search.title' | t }}</h1>
+    <form action="{{ routes.search_url }}" method="get" role="search" class="search-form">
+      <input type="search" name="q" value="{{ search.terms | escape }}" placeholder="{{ 'general.search.placeholder' | t }}" class="text-input">
+      <button type="submit" class="btn btn--solid">{{ 'general.search.submit' | t }}</button>
+    </form>
+
+    {%- if search.performed -%}
+      {%- if search.results_count > 0 -%}
+        <div class="product-grid">
+          {%- for item in search.results -%}
+            {%- if item.object_type == 'product' -%}
+              {% render 'product-card', product: item %}
+            {%- else -%}
+              <article class="product-card">
+                <div class="product-card__meta">
+                  <p class="eyebrow">{{ item.object_type | capitalize }}</p>
+                  <h2 class="product-card__title"><a href="{{ item.url }}">{{ item.title }}</a></h2>
+                </div>
+              </article>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      {%- else -%}
+        <div class="empty-state">
+          <h2 class="empty-state__title">{{ 'general.search.no_results' | t }}</h2>
+          <p class="empty-state__text">Try searching by finish (Brass, Copper, Silver Steel) or movement (NH34, NH35, NH38).</p>
+          <a href="{{ routes.all_products_collection_url }}" class="btn btn--outline">Browse catalogue</a>
+        </div>
+      {%- endif -%}
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Search Results",
+  "settings": []
+}
+{% endschema %}

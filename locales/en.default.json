@@ -1,0 +1,55 @@
+{
+  "general": {
+    "accessibility": {
+      "skip_to_content": "Skip to content",
+      "close": "Close",
+      "open_menu": "Open menu",
+      "cart": "Bag",
+      "home": "Home",
+      "quantity_decrease": "Decrease quantity",
+      "quantity_increase": "Increase quantity"
+    },
+    "search": {
+      "title": "Search",
+      "placeholder": "Search dials, finishes, movements",
+      "submit": "Search",
+      "no_results": "No matching dials found."
+    },
+    "404": {
+      "title": "Page not found",
+      "subtext": "The page you requested could not be found.",
+      "link": "Return home"
+    }
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "Add to bag",
+      "sold_out": "Sold out",
+      "unavailable": "Unavailable",
+      "presale_notice": "Made to order in small batches — final dial artwork, lume specification, and macro photography are confirmed prior to production.",
+      "sku": "SKU",
+      "quantity": "Quantity",
+      "view_details": "View dial",
+      "movement_option": "Movement compatibility"
+    }
+  },
+  "sections": {
+    "cart": {
+      "title": "Your bag",
+      "empty": "Your bag is currently empty.",
+      "subtotal": "Subtotal",
+      "checkout": "Proceed to checkout",
+      "remove": "Remove",
+      "continue_shopping": "Browse catalogue",
+      "taxes_and_shipping": "Shipping and taxes calculated at checkout."
+    },
+    "header": {
+      "cart_count": "Bag ({{ count }})"
+    },
+    "studio": {
+      "lume_day": "Daylight",
+      "lume_night": "Lume Preview",
+      "drag_hint": "Drag to rotate 3D dial"
+    }
+  }
+}

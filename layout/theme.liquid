@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}" data-lume="day">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+  {%- if settings.favicon != blank -%}
+    <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
+  {%- endif -%}
+
+  {% render 'seo-meta' %}
+
+  {{ 'base.css' | asset_url | stylesheet_tag: preload: true }}
+
+  {%- liquid
+    assign heading_font = settings.type_heading_font
+    assign body_font = settings.type_body_font
+    assign mono_font = settings.type_mono_font
+  -%}
+  {% style %}
+    {%- unless heading_font.system? -%}
+      {{ heading_font | font_face: font_display: 'swap' }}
+    {%- endunless -%}
+    {%- unless body_font.system? -%}
+      {{ body_font | font_face: font_display: 'swap' }}
+    {%- endunless -%}
+    {%- unless mono_font.system? -%}
+      {{ mono_font | font_face: font_display: 'swap' }}
+    {%- endunless -%}
+
+    :root {
+      --color-bg: {{ settings.color_background }};
+      --color-card: #FCFBF8;
+      --color-ink: {{ settings.color_text }};
+      --color-header-bg: {{ settings.color_header_bg }};
+      --color-header-ink: {{ settings.color_header_text }};
+      --color-surface: {{ settings.color_surface }};
+      --color-muted: {{ settings.color_muted_text }};
+      --color-border: {{ settings.color_border }};
+      --color-accent: {{ settings.color_accent }};
+      --color-accent-ink: {{ settings.color_accent_text }};
+      --color-brass: {{ settings.color_brass }};
+      --color-copper: {{ settings.color_copper }};
+      --font-heading: {% if heading_font.system? %}"Helvetica Neue", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif{% else %}{{ heading_font.family }}, {{ heading_font.fallback_families }}{% endif %};
+      --font-body: {% if body_font.system? %}"Helvetica Neue", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif{% else %}{{ body_font.family }}, {{ body_font.fallback_families }}{% endif %};
+      --font-mono: {% if mono_font.system? %}"SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace{% else %}{{ mono_font.family }}, {{ mono_font.fallback_families }}{% endif %};
+      --text-base: {{ settings.base_font_size }}px;
+      --radius: 0px;
+    }
+  {% endstyle %}
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+      }
+    }
+  </script>
+
+  <script>
+    window.studioConfig = {
+      rootUrl: {{ routes.root_url | json }},
+      cartUrl: {{ routes.cart_url | json }},
+      cartAddUrl: {{ routes.cart_add_url | json }},
+      cartChangeUrl: {{ routes.cart_change_url | json }},
+      currency: {{ cart.currency.iso_code | default: 'GBP' | json }},
+      enableCartDrawer: {{ settings.enable_cart_drawer | json }}
+    };
+  </script>
+
+  {{ content_for_header }}
+
+  {% render 'structured-data' %}
+</head>
+<body class="template-{{ template.name | handle }}{% if template.suffix %} template-{{ template.name | handle }}-{{ template.suffix | handle }}{% endif %}">
+  <a class="skip-link visually-hidden" href="#MainContent">{{ 'general.accessibility.skip_to_content' | t }}</a>
+
+  {% sections 'header-group' %}
+
+  <main id="MainContent" class="main-content" role="main" tabindex="-1">
+    {{ content_for_layout }}
+  </main>
+
+  {% sections 'footer-group' %}
+
+  {%- if settings.enable_cart_drawer -%}
+    {% render 'cart-drawer' %}
+  {%- endif -%}
+
+  {%- if settings.enable_concierge_bar -%}
+    {% render 'concierge-bar' %}
+  {%- endif -%}
+
+  <script src="{{ 'theme.js' | asset_url }}" type="module"></script>
+</body>
+</html>

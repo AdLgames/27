@@ -1,0 +1,24 @@
+<article class="section-band">
+  <div class="container container--narrow">
+    {% render 'breadcrumbs' %}
+    <p class="mono-meta">{{ article.published_at | date: '%d %b %Y' }} &mdash; {{ article.author }}</p>
+    <h1 class="section-title">{{ article.title }}</h1>
+    {%- if article.image != blank -%}
+      <div class="article-hero">
+        {%- assign article_alt = article.image.alt | default: article.title -%}{{ article.image | image_url: width: 1200 | image_tag: widths: '480, 720, 960, 1200', alt: article_alt }}
+      </div>
+    {%- endif -%}
+    <div class="rte">{{ article.content }}</div>
+  </div>
+</article>
+
+<script type="application/ld+json">
+  {{ article | structured_data }}
+</script>
+
+{% schema %}
+{
+  "name": "Article Content",
+  "settings": []
+}
+{% endschema %}

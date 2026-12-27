@@ -1,0 +1,37 @@
+{
+  "current": {
+    "brand_edition_label": "London Watch Dials",
+    "color_background": "#F7F5F0",
+    "color_text": "#181A1B",
+    "color_header_bg": "#EFECE4",
+    "color_header_text": "#181A1B",
+    "color_surface": "#EFECE4",
+    "color_muted_text": "#55595E",
+    "color_border": "#D8D3C8",
+    "color_accent": "#0E2238",
+    "color_accent_text": "#F7F5F0",
+    "color_brass": "#B59451",
+    "color_copper": "#A66341",
+    "type_heading_font": "system_ui_n4",
+    "type_body_font": "system_ui_n4",
+    "type_mono_font": "mono",
+    "base_font_size": 15,
+    "enable_concierge_bar": true,
+    "concierge_label": "London Studio",
+    "enable_cart_drawer": true,
+    "seo_org_description": "27700 Studio designs 28.5 mm British National Grid (EPSG:27700) topographic city-map watch dials for Seiko TMI NH34 GMT, NH35, and NH38 builds."
+  },
+  "presets": {
+    "Cartographic Parchment": {
+      "color_background": "#F7F5F0",
+      "color_text": "#181A1B",
+      "color_header_bg": "#EFECE4",
+      "color_header_text": "#181A1B",
+      "color_surface": "#EFECE4",
+      "color_muted_text": "#55595E",
+      "color_border": "#D8D3C8",
+      "color_accent": "#0E2238",
+      "color_accent_text": "#F7F5F0"
+    }
+  }
+}

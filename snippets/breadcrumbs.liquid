@@ -1,0 +1,35 @@
+{%- unless request.page_type == 'index' -%}
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="{{ routes.root_url }}">{{ 'general.accessibility.home' | t }}</a>
+    <span aria-hidden="true">/</span>
+    {%- if request.page_type == 'collection' -%}
+      {%- if collection.handle == 'all' -%}
+        <span class="breadcrumbs__current" aria-current="page">Catalogue</span>
+      {%- else -%}
+        <a href="{{ routes.all_products_collection_url }}">Catalogue</a>
+        <span aria-hidden="true">/</span>
+        <span class="breadcrumbs__current" aria-current="page">{{ collection.title }}</span>
+      {%- endif -%}
+    {%- elsif request.page_type == 'list-collections' -%}
+      <span class="breadcrumbs__current" aria-current="page">Catalogue</span>
+    {%- elsif request.page_type == 'product' -%}
+      {%- if collection and collection.handle != 'all' -%}
+        <a href="{{ collection.url }}">{{ collection.title }}</a>
+      {%- else -%}
+        <a href="{{ routes.all_products_collection_url }}">Catalogue</a>
+      {%- endif -%}
+      <span aria-hidden="true">/</span>
+      <span class="breadcrumbs__current" aria-current="page">{{ product.title }}</span>
+    {%- elsif request.page_type == 'page' -%}
+      <span class="breadcrumbs__current" aria-current="page">{{ page.title }}</span>
+    {%- elsif request.page_type == 'blog' -%}
+      <span class="breadcrumbs__current" aria-current="page">{{ blog.title }}</span>
+    {%- elsif request.page_type == 'article' -%}
+      <a href="{{ blog.url }}">{{ blog.title }}</a>
+      <span aria-hidden="true">/</span>
+      <span class="breadcrumbs__current" aria-current="page">{{ article.title }}</span>
+    {%- else -%}
+      <span class="breadcrumbs__current" aria-current="page">{{ page_title }}</span>
+    {%- endif -%}
+  </nav>
+{%- endunless -%}

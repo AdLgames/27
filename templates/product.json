@@ -1,0 +1,47 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "settings": {}
+    },
+    "specs": {
+      "type": "spec-matrix",
+      "blocks": {
+        "s1": {
+          "type": "spec_row",
+          "settings": {
+            "spec_label": "Diameter",
+            "spec_value": "28.5 mm"
+          }
+        },
+        "s2": {
+          "type": "spec_row",
+          "settings": {
+            "spec_label": "Centre Pinion Hole",
+            "spec_value": "2.80 mm (verify NH34 GMT stack clearance)"
+          }
+        },
+        "s3": {
+          "type": "spec_row",
+          "settings": {
+            "spec_label": "Projection",
+            "spec_value": "British National Grid (EPSG:27700)"
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "settings": {
+        "eyebrow": "Fitment Check",
+        "heading": "Core Dial Geometry"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "specs"
+  ]
+}

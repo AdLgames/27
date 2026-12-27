@@ -1,0 +1,192 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "27700 Studio Gallery",
+    "theme_author": "27700 Studio",
+    "theme_version": "1.0.0",
+    "theme_documentation_url": "https://shopify.dev/docs/storefronts/themes/architecture",
+    "theme_support_url": "https://help.shopify.com/en"
+  },
+  {
+    "name": "Brand & Favicon",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Favicon image",
+        "info": "32 x 32px PNG recommended"
+      },
+      {
+        "type": "image_picker",
+        "id": "logo",
+        "label": "Custom logo image",
+        "info": "Optional. When empty, the monochrome 27 seal badge and studio wordmark render."
+      },
+      {
+        "type": "range",
+        "id": "logo_max_width",
+        "label": "Logo maximum width",
+        "min": 80,
+        "max": 260,
+        "step": 10,
+        "unit": "px",
+        "default": 160
+      },
+      {
+        "type": "text",
+        "id": "brand_edition_label",
+        "label": "Header subtitle",
+        "default": "London Watch Dials"
+      }
+    ]
+  },
+  {
+    "name": "Colours",
+    "settings": [
+      {
+        "type": "color",
+        "id": "color_background",
+        "label": "Page background (map parchment)",
+        "default": "#F7F5F0"
+      },
+      {
+        "type": "color",
+        "id": "color_text",
+        "label": "Primary ink",
+        "default": "#181A1B"
+      },
+      {
+        "type": "color",
+        "id": "color_header_bg",
+        "label": "Header & footer surface",
+        "default": "#EFECE4"
+      },
+      {
+        "type": "color",
+        "id": "color_header_text",
+        "label": "Header ink",
+        "default": "#181A1B"
+      },
+      {
+        "type": "color",
+        "id": "color_surface",
+        "label": "Alternate band surface",
+        "default": "#EFECE4"
+      },
+      {
+        "type": "color",
+        "id": "color_muted_text",
+        "label": "Secondary ink",
+        "default": "#55595E"
+      },
+      {
+        "type": "color",
+        "id": "color_border",
+        "label": "Survey hairline border",
+        "default": "#D8D3C8"
+      },
+      {
+        "type": "color",
+        "id": "color_accent",
+        "label": "Thames navy accent",
+        "default": "#0E2238"
+      },
+      {
+        "type": "color",
+        "id": "color_accent_text",
+        "label": "Text on navy accent",
+        "default": "#F7F5F0"
+      },
+      {
+        "type": "color",
+        "id": "color_brass",
+        "label": "Brushed brass highlight",
+        "default": "#B59451"
+      },
+      {
+        "type": "color",
+        "id": "color_copper",
+        "label": "Brushed copper highlight",
+        "default": "#A66341"
+      }
+    ]
+  },
+  {
+    "name": "Typography",
+    "settings": [
+      {
+        "type": "font_picker",
+        "id": "type_heading_font",
+        "label": "Heading font",
+        "default": "system_ui_n4"
+      },
+      {
+        "type": "font_picker",
+        "id": "type_body_font",
+        "label": "UI & body font",
+        "default": "system_ui_n4"
+      },
+      {
+        "type": "font_picker",
+        "id": "type_mono_font",
+        "label": "Technical metadata monospace font",
+        "default": "mono"
+      },
+      {
+        "type": "range",
+        "id": "base_font_size",
+        "label": "Base body font size",
+        "min": 14,
+        "max": 18,
+        "step": 1,
+        "unit": "px",
+        "default": 15
+      }
+    ]
+  },
+  {
+    "name": "Concierge Bar & Bag",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "enable_concierge_bar",
+        "label": "Show floating concierge bar",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "concierge_label",
+        "label": "Concierge status label",
+        "default": "London Studio"
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_cart_drawer",
+        "label": "Enable slide-over bag drawer",
+        "default": true
+      }
+    ]
+  },
+  {
+    "name": "SEO & AI Discovery",
+    "settings": [
+      {
+        "type": "textarea",
+        "id": "seo_org_description",
+        "label": "Organisation schema description",
+        "default": "27700 Studio designs 28.5 mm British National Grid (EPSG:27700) topographic city-map watch dials for Seiko TMI NH34 GMT, NH35, and NH38 builds."
+      },
+      {
+        "type": "image_picker",
+        "id": "seo_share_image",
+        "label": "Default social sharing image",
+        "info": "1200 x 628px recommended"
+      },
+      {
+        "type": "text",
+        "id": "seo_same_as_instagram",
+        "label": "Instagram URL (optional schema sameAs)"
+      }
+    ]
+  }
+]

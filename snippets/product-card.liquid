@@ -1,0 +1,67 @@
+{%- liquid
+  assign card_title = product.title
+  assign card_variant = product.selected_or_first_available_variant
+  assign card_tone = 'brass'
+  assign lower_title = card_title | downcase
+  if lower_title contains 'copper'
+    assign card_tone = 'copper'
+  elsif lower_title contains 'silver' or lower_title contains 'steel'
+    assign card_tone = 'steel'
+  elsif lower_title contains 'bundle'
+    assign card_tone = 'bundle'
+  endif
+-%}
+<article class="product-card" data-tone="{{ card_tone }}">
+  <a href="{{ product.url }}" class="product-card__media" aria-label="{{ card_title | escape }}">
+    {%- if product.featured_media != blank -%}
+      {%- assign card_alt = product.featured_media.alt | default: card_title -%}
+      {{
+        product.featured_media
+        | image_url: width: 900
+        | image_tag:
+          loading: 'lazy',
+          widths: '360, 540, 720, 900',
+          sizes: '(max-width: 749px) 100vw, (max-width: 1099px) 50vw, 25vw',
+          alt: card_alt,
+          class: 'product-card__image'
+      }}
+    {%- else -%}
+      <div class="dial-placeholder dial-placeholder--{{ card_tone }}" aria-hidden="true">
+        <svg viewBox="0 0 240 240" class="dial-placeholder__svg" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="120" cy="120" r="98" class="dial-placeholder__rim"/>
+          <circle cx="120" cy="120" r="90" class="dial-placeholder__plate"/>
+          <path d="M28 134 C56 122, 74 148, 102 126 C128 104, 148 92, 168 112 C184 128, 198 118, 210 108" class="dial-placeholder__thames"/>
+          <line x1="120" y1="36" x2="120" y2="50" class="dial-placeholder__index"/>
+          <line x1="120" y1="190" x2="120" y2="204" class="dial-placeholder__index"/>
+          <line x1="36" y1="120" x2="50" y2="120" class="dial-placeholder__index"/>
+          <line x1="190" y1="120" x2="204" y2="120" class="dial-placeholder__index"/>
+          <line x1="78" y1="47" x2="83" y2="56" class="dial-placeholder__index"/>
+          <line x1="162" y1="47" x2="157" y2="56" class="dial-placeholder__index"/>
+          <line x1="47" y1="78" x2="56" y2="83" class="dial-placeholder__index"/>
+          <line x1="193" y1="78" x2="184" y2="83" class="dial-placeholder__index"/>
+          <line x1="47" y1="162" x2="56" y2="157" class="dial-placeholder__index"/>
+          <line x1="193" y1="162" x2="184" y2="157" class="dial-placeholder__index"/>
+          <line x1="78" y1="193" x2="83" y2="184" class="dial-placeholder__index"/>
+          <line x1="162" y1="193" x2="157" y2="184" class="dial-placeholder__index"/>
+          <circle cx="120" cy="120" r="8" class="dial-placeholder__pinion"/>
+          <text x="120" y="176" text-anchor="middle" class="dial-placeholder__coord">51.5074° N  28.5 mm</text>
+        </svg>
+        <span class="dial-placeholder__tag">28.5 mm Vector Proof</span>
+      </div>
+    {%- endif -%}
+  </a>
+
+  <div class="product-card__meta">
+    <p class="eyebrow">{{ product.product_type | default: 'Watch Dial' }}</p>
+    <h3 class="product-card__title">
+      <a href="{{ product.url }}">{{ card_title }}</a>
+    </h3>
+    <div class="product-card__row">
+      <span class="product-card__price">{{ product.price | money }}</span>
+      <span class="product-card__variants mono-meta">{{ product.variants.size }} {{ product.variants.size | pluralize: 'option', 'options' }}</span>
+    </div>
+    <div class="product-card__actions">
+      <a href="{{ product.url }}" class="btn btn--outline btn--full">{{ 'products.product.view_details' | t }}</a>
+    </div>
+  </div>
+</article>

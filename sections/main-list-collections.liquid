@@ -1,0 +1,35 @@
+<section class="section-band">
+  <div class="container">
+    {% render 'breadcrumbs' %}
+    <p class="eyebrow">Catalogue</p>
+    <h1 class="section-title">Collections</h1>
+    {%- if collections.size > 0 -%}
+      <div class="product-grid">
+        {%- for col in collections -%}
+          <article class="product-card">
+            <div class="product-card__meta">
+              <p class="eyebrow">{{ col.products_count }} {{ col.products_count | pluralize: 'dial', 'dials' }}</p>
+              <h2 class="product-card__title"><a href="{{ col.url }}">{{ col.title }}</a></h2>
+              <div class="product-card__actions">
+                <a href="{{ col.url }}" class="btn btn--outline btn--full">View collection</a>
+              </div>
+            </div>
+          </article>
+        {%- endfor -%}
+      </div>
+    {%- else -%}
+      <div class="empty-state">
+        <h2 class="empty-state__title">No collections available yet</h2>
+        <p class="empty-state__text">Explore the London 28.5 mm dial finishes and movement specifications in the interactive studio.</p>
+        <a href="{{ routes.root_url }}#studio" class="btn btn--outline">Open interactive studio</a>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Collections List",
+  "settings": []
+}
+{% endschema %}

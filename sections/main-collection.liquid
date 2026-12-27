@@ -1,0 +1,53 @@
+<section class="section-band">
+  <div class="container">
+    {% render 'breadcrumbs' %}
+    <div class="section-heading-row">
+      <div>
+        <p class="eyebrow">Catalogue</p>
+        <h1 class="section-title">{%- if collection.handle == 'all' -%}Catalogue{%- else -%}{{ collection.title }}{%- endif -%}</h1>
+      </div>
+      <span class="mono-meta">{{ collection.products_count }} {{ collection.products_count | pluralize: 'dial', 'dials' }}</span>
+    </div>
+    {%- if collection.description != blank -%}
+      <div class="rte collection-description">{{ collection.description }}</div>
+    {%- endif -%}
+
+    {% paginate collection.products by section.settings.products_per_page %}
+      {%- if collection.products.size > 0 -%}
+        <div class="product-grid">
+          {%- for product in collection.products -%}
+            {% render 'product-card', product: product %}
+          {%- endfor -%}
+        </div>
+      {%- else -%}
+        <div class="empty-state">
+          <h2 class="empty-state__title">No dials listed yet</h2>
+          <p class="empty-state__text">This collection is currently being prepared for release. Inspect the London 28.5 mm dial finishes and movement options in the interactive studio.</p>
+          <a href="{{ routes.root_url }}#studio" class="btn btn--outline">Open interactive studio</a>
+        </div>
+      {%- endif -%}
+      {%- if paginate.pages > 1 -%}
+        <nav class="pagination" aria-label="Pagination">
+          {{ paginate | default_pagination }}
+        </nav>
+      {%- endif -%}
+    {% endpaginate %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Collection Grid",
+  "settings": [
+    {
+      "type": "range",
+      "id": "products_per_page",
+      "label": "Products per page",
+      "min": 4,
+      "max": 24,
+      "step": 4,
+      "default": 12
+    }
+  ]
+}
+{% endschema %}

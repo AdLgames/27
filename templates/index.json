@@ -1,0 +1,204 @@
+{
+  "sections": {
+    "watch_studio": {
+      "type": "watch-studio-hero",
+      "settings": {
+        "eyebrow": "Edition 01/50 \u2014 London",
+        "heading": "London Topographic Watch Dial \u2014 28.5 mm",
+        "subheading": "Precision-cut from British National Grid (EPSG:27700) vector cartography centred on the River Thames S-bend, finished with deep-etched dark navy lacquer waterways and a sterile upper dial for Seiko TMI NH34 GMT, NH35, and NH38 builds.",
+        "primary_cta_label": "Browse catalogue",
+        "secondary_cta_label": "Specifications",
+        "caption": "Interactive studio preview. Final dial finishes, lume specification, and macro photography are confirmed prior to batch production."
+      }
+    },
+    "featured_editions": {
+      "type": "featured-collection",
+      "settings": {
+        "eyebrow": "Catalogue",
+        "heading": "London Map Watch Dials & Hand Set Bundle",
+        "products_to_show": 4
+      }
+    },
+    "cartography_story": {
+      "type": "cartography-story",
+      "blocks": {
+        "pillar_1": {
+          "type": "pillar",
+          "settings": {
+            "code": "01 Projection",
+            "title": "British National Grid Vector Pipeline",
+            "text": "Circular vector clips prepared in QGIS and Inkscape eliminate distortion across the 28.5 mm dial plane."
+          }
+        },
+        "pillar_2": {
+          "type": "pillar",
+          "settings": {
+            "code": "02 Engraving",
+            "title": "0.08 mm Minimum Line Rule",
+            "text": "Arterial roads and the Thames S-bend are balanced so fine channels hold clean edges under macro inspection."
+          }
+        },
+        "pillar_3": {
+          "type": "pillar",
+          "settings": {
+            "code": "03 Sterile Upper",
+            "title": "Uninterrupted City Geometry",
+            "text": "No upper-dial logo clutters the street network. Subtle coordinates sit micro-etched above 6 o'clock."
+          }
+        }
+      },
+      "block_order": [
+        "pillar_1",
+        "pillar_2",
+        "pillar_3"
+      ],
+      "settings": {
+        "eyebrow": "Cartography & Craft",
+        "heading": "Geography reduced to horological tolerance.",
+        "body": "Every 27700 Studio dial takes its name from EPSG:27700 \u2014 the British National Grid projection. Vector geometry centred on central London and the River Thames S-bend is exported cleanly at 0.08 mm minimum line widths for fibre-laser engraving and dark navy waterway lacquering."
+      }
+    },
+    "spec_matrix": {
+      "type": "spec-matrix",
+      "blocks": {
+        "r1": {
+          "type": "spec_row",
+          "settings": {
+            "spec_label": "Studio / Edition",
+            "spec_value": "27700 Studio \u2014 Edition 01/50 (London)"
+          }
+        },
+        "r2": {
+          "type": "spec_row",
+          "settings": {
+            "spec_label": "Dial Diameter",
+            "spec_value": "28.5 mm"
+          }
+        },
+        "r3": {
+          "type": "spec_row",
+          "settings": {
+            "spec_label": "Blank Finishes",
+            "spec_value": "Brushed Brass, Brushed Copper, Brushed Silver Steel"
+          }
+        },
+        "r4": {
+          "type": "spec_row",
+          "settings": {
+            "spec_label": "Projection",
+            "spec_value": "British National Grid (EPSG:27700), QGIS & Inkscape vector export"
+          }
+        },
+        "r5": {
+          "type": "spec_row",
+          "settings": {
+            "spec_label": "Minimum Feature Width",
+            "spec_value": "0.08 mm minimum engraved line rule"
+          }
+        },
+        "r6": {
+          "type": "spec_row",
+          "settings": {
+            "spec_label": "Waterways",
+            "spec_value": "Deep-etched River Thames S-bend filled with dark navy lacquer"
+          }
+        },
+        "r7": {
+          "type": "spec_row",
+          "settings": {
+            "spec_label": "Centre Pinion Hole",
+            "spec_value": "2.80 mm diameter (verify NH34 GMT stack clearance during assembly)"
+          }
+        },
+        "r8": {
+          "type": "spec_row",
+          "settings": {
+            "spec_label": "Date Aperture",
+            "spec_value": "None \u2014 clean continuous no-date map surface"
+          }
+        },
+        "r9": {
+          "type": "spec_row",
+          "settings": {
+            "spec_label": "Movement Compatibility",
+            "spec_value": "Seiko TMI NH35, NH38 (No-Date), and NH34 GMT"
+          }
+        },
+        "r10": {
+          "type": "spec_row",
+          "settings": {
+            "spec_label": "Included in Box",
+            "spec_value": "1\u00d7 28.5 mm dial, numbered spec card, protective presentation case (+ matched hands on bundle)"
+          }
+        }
+      },
+      "block_order": [
+        "r1",
+        "r2",
+        "r3",
+        "r4",
+        "r5",
+        "r6",
+        "r7",
+        "r8",
+        "r9",
+        "r10"
+      ],
+      "settings": {
+        "eyebrow": "Specifications",
+        "heading": "London Dial Architecture"
+      }
+    },
+    "faq": {
+      "type": "faq-accordion",
+      "blocks": {
+        "q1": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Which watch movements fit the 28.5 mm London dial?",
+            "answer": "The London dial is engineered to the 28.5 mm standard for Seiko TMI NH35, NH38 (no-date), and NH34 GMT movements. Choose the matching movement option so pinion stack clearance matches your build."
+          }
+        },
+        "q2": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Does the dial have a date window or upper-dial logo?",
+            "answer": "No. The layout is continuous and no-date with a sterile upper dial so central London and the River Thames remain uninterrupted. Micro-etched coordinates sit above 6 o'clock."
+          }
+        },
+        "q3": {
+          "type": "faq_item",
+          "settings": {
+            "question": "What is included in the \u00a354.99 bundle versus the \u00a339.99 standalone dial?",
+            "answer": "Standalone dials include the 28.5 mm engraved dial, numbered specification card, and presentation case. The bundle adds a matched dauphine hour, minute, and navy-tipped seconds hand set (plus a GMT hand on NH34 GMT builds)."
+          }
+        },
+        "q4": {
+          "type": "faq_item",
+          "settings": {
+            "question": "What should I check when installing on an NH34 GMT movement?",
+            "answer": "Confirm 2.80 mm centre pinion hole clearance and GMT hand stack clearance under your crystal profile before casing up the movement."
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2",
+        "q3",
+        "q4"
+      ],
+      "settings": {
+        "eyebrow": "FAQ",
+        "heading": "Builder Questions",
+        "enable_faq_schema": true
+      }
+    }
+  },
+  "order": [
+    "watch_studio",
+    "featured_editions",
+    "cartography_story",
+    "spec_matrix",
+    "faq"
+  ]
+}

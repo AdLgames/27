@@ -1,0 +1,38 @@
+{%- if section.settings.show_bar -%}
+  <div class="announcement-bar" role="region" aria-label="Announcement">
+    <div class="container announcement-bar__inner">
+      <p class="announcement-bar__text">
+        {%- if section.settings.link != blank -%}
+          <a href="{{ section.settings.link }}">{{ section.settings.text }}</a>
+        {%- else -%}
+          {{ section.settings.text }}
+        {%- endif -%}
+      </p>
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Announcement Bar",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_bar",
+      "label": "Show announcement bar",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Announcement text",
+      "default": "28.5 mm London topographic watch dials for Seiko NH34, NH35 & NH38 builds"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Announcement link"
+    }
+  ]
+}
+{% endschema %}

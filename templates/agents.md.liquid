@@ -1,0 +1,21 @@
+# {{ agents.store_name }} — 27700 Studio
+
+Official storefront for 27700 Studio ({{ agents.store_url }}), a British micro-brand specialising in 28.5 mm topographic city-map watch dials derived from British National Grid (EPSG:27700) vector cartography for Seiko TMI NH34 GMT, NH35, and NH38 builds.
+
+## Commerce Protocol (UCP)
+- Discovery: `GET {{ agents.ucp_discovery_url }}`
+- MCP endpoint: `POST {{ agents.mcp_endpoint_url }}`
+{% for version in agents.ucp_versions %}- Supported UCP version: {{ version }}{% if forloop.first %} (latest stable){% endif %}
+{% endfor %}
+
+## Read-Only Browsing
+- Full catalogue: `GET /collections/all`
+- Product JSON: `GET /products/{handle}.json`
+- Sitemap: {{ agents.sitemap_url }}
+- Primary currency: {{ agents.currency }}
+
+## Edition 01/50 — London (Specifications)
+- Standalone dials (Brushed Brass, Brushed Copper, Brushed Silver Steel): 28.5 mm diameter, 0.08 mm minimum engraved line width, deep-etched dark navy lacquer River Thames S-bend, sterile upper dial, no date window, 2.80 mm centre pinion clearance check for NH34 GMT. Price: £39.99 {{ agents.currency }}.
+- Dial & Matched Hand Set Bundle: Same 28.5 mm dial plus matched dauphine hour, minute, and navy-tipped seconds hands (plus GMT hand on NH34 GMT option). Price: £54.99 {{ agents.currency }}.
+- Movement options: `NH35 / NH38 (No-Date)` and `NH34 GMT`.
+- Note: Final dial finishes, lume specification, and macro photography are confirmed prior to batch production.

@@ -1,0 +1,73 @@
+<header class="site-header" role="banner">
+  <div class="container site-header__inner">
+    <div class="site-header__brand">
+      <a href="{{ routes.root_url }}" class="brand-lockup" aria-label="{{ shop.name | escape }}">
+        {%- if settings.logo != blank -%}
+          {%- capture logo_style -%}max-width: {{ settings.logo_max_width }}px; height: auto;{%- endcapture -%}
+          {{
+            settings.logo
+            | image_url: width: 400
+            | image_tag:
+              widths: '160, 240, 320, 400',
+              style: logo_style,
+              alt: shop.name
+          }}
+        {%- else -%}
+          {% render 'seal-badge', size: 34 %}
+          <span class="brand-lockup__text">
+            <span class="brand-lockup__name">27700 Studio</span>
+            <span class="brand-lockup__sub">{{ settings.brand_edition_label | default: 'London Watch Dials' }}</span>
+          </span>
+        {%- endif -%}
+      </a>
+    </div>
+
+    <nav class="site-nav" id="SiteNav" aria-label="Primary navigation">
+      <ul class="site-nav__list">
+        {%- if section.settings.menu != blank and section.settings.menu.links.size > 0 -%}
+          {%- for link in section.settings.menu.links -%}
+            <li>
+              <a href="{{ link.url }}" class="site-nav__link"{% if link.current %} aria-current="page"{% endif %}>{{ link.title }}</a>
+            </li>
+          {%- endfor -%}
+        {%- else -%}
+          <li><a href="{{ routes.root_url }}#studio" class="site-nav__link">Studio</a></li>
+          <li><a href="{{ routes.all_products_collection_url }}" class="site-nav__link">Catalogue</a></li>
+          <li><a href="{{ routes.root_url }}#cartography" class="site-nav__link">Cartography</a></li>
+          <li><a href="{{ routes.root_url }}#specs" class="site-nav__link">Specifications</a></li>
+          <li><a href="{{ routes.root_url }}#faq" class="site-nav__link">FAQ</a></li>
+        {%- endif -%}
+      </ul>
+    </nav>
+
+    <div class="site-header__actions">
+      <a href="{{ routes.search_url }}" class="header-link" aria-label="{{ 'general.search.title' | t }}">Search</a>
+      {%- if settings.enable_cart_drawer -%}
+        <button type="button" class="header-bag" data-cart-open aria-haspopup="dialog" aria-controls="CartDrawer">
+          Bag (<span data-cart-count>{{ cart.item_count }}</span>)
+        </button>
+      {%- else -%}
+        <a href="{{ routes.cart_url }}" class="header-bag">
+          Bag (<span data-cart-count>{{ cart.item_count }}</span>)
+        </a>
+      {%- endif -%}
+      <button type="button" class="mobile-menu-toggle" id="MobileMenuToggle" aria-expanded="false" aria-controls="SiteNav" aria-label="{{ 'general.accessibility.open_menu' | t }}">
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Navigation menu",
+      "default": "main-menu"
+    }
+  ]
+}
+{% endschema %}

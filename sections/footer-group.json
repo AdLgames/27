@@ -1,0 +1,16 @@
+{
+  "type": "footer",
+  "name": "Footer Group",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "settings": {
+        "menu": "footer",
+        "tagline": "Precision-engraved 28.5 mm city-map watch dials centred on British National Grid vector cartography."
+      }
+    }
+  },
+  "order": [
+    "footer"
+  ]
+}

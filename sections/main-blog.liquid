@@ -1,0 +1,37 @@
+<section class="section-band">
+  <div class="container container--narrow">
+    {% render 'breadcrumbs' %}
+    <p class="eyebrow">Notes</p>
+    <h1 class="section-title">{{ blog.title }}</h1>
+    {% paginate blog.articles by 10 %}
+      {%- if blog.articles.size > 0 -%}
+        <div class="article-list">
+          {%- for article in blog.articles -%}
+            <article class="article-card">
+              <p class="mono-meta">{{ article.published_at | date: '%d %b %Y' }}</p>
+              <h2><a href="{{ article.url }}">{{ article.title }}</a></h2>
+              <p>{{ article.excerpt_or_content | strip_html | truncate: 220 }}</p>
+              <a href="{{ article.url }}" class="btn btn--outline">Read note</a>
+            </article>
+          {%- endfor -%}
+        </div>
+      {%- else -%}
+        <div class="empty-state">
+          <h2 class="empty-state__title">No studio notes yet</h2>
+          <p class="empty-state__text">Technical build notes and release updates will appear here.</p>
+          <a href="{{ routes.root_url }}" class="btn btn--outline">Return home</a>
+        </div>
+      {%- endif -%}
+      {%- if paginate.pages > 1 -%}
+        <nav class="pagination" aria-label="Pagination">{{ paginate | default_pagination }}</nav>
+      {%- endif -%}
+    {% endpaginate %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Blog Posts",
+  "settings": []
+}
+{% endschema %}

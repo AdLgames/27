@@ -1,0 +1,126 @@
+<section id="faq" class="section-band section-band--subtle">
+  <div class="container faq-layout">
+    <div>
+      <p class="eyebrow">{{ section.settings.eyebrow }}</p>
+      <h2 class="section-title">{{ section.settings.heading }}</h2>
+      <p class="faq-layout__note">Compatibility and fitment guidance for independent builders and watchmakers.</p>
+    </div>
+
+    <div class="faq-list">
+      {%- for block in section.blocks -%}
+        <details class="faq-item"{% if forloop.first %} open{% endif %} {{ block.shopify_attributes }}>
+          <summary class="faq-item__q">
+            <span>{{ block.settings.question }}</span>
+            <span class="faq-item__icon" aria-hidden="true"></span>
+          </summary>
+          <div class="faq-item__a">
+            <p>{{ block.settings.answer }}</p>
+          </div>
+        </details>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{%- if section.settings.enable_faq_schema and section.blocks.size > 0 -%}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {%- for block in section.blocks -%}
+        {
+          "@type": "Question",
+          "name": {{ block.settings.question | json }},
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": {{ block.settings.answer | json }}
+          }
+        }{% unless forloop.last %},{% endunless %}
+      {%- endfor -%}
+    ]
+  }
+  </script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "FAQ Accordion",
+  "max_blocks": 12,
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "FAQ"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Builder Questions"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_faq_schema",
+      "label": "Emit FAQPage JSON-LD schema",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "faq_item",
+      "name": "Question",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Question",
+          "default": "Which Seiko movements fit this 28.5 mm dial?"
+        },
+        {
+          "type": "textarea",
+          "id": "answer",
+          "label": "Answer",
+          "default": "The London dial is engineered to the 28.5 mm diameter standard for Seiko TMI NH35, NH38 (no-date), and NH34 GMT movements."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "FAQ Accordion",
+      "blocks": [
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "Which watch movements fit the 28.5 mm London dial?",
+            "answer": "The London dial is engineered to the 28.5 mm standard for Seiko TMI NH35, NH38 (no-date), and NH34 GMT movements. Choose the matching movement option so pinion stack clearance matches your build."
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "Does the dial have a date window or upper-dial logo?",
+            "answer": "No. The layout is continuous and no-date with a sterile upper dial so central London and the River Thames remain uninterrupted. Micro-etched coordinates sit above 6 o'clock."
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "What is included in the £54.99 bundle versus the £39.99 standalone dial?",
+            "answer": "Standalone dials include the 28.5 mm engraved dial, numbered specification card, and presentation case. The bundle adds a matched dauphine hour, minute, and navy-tipped seconds hand set (plus a GMT hand on NH34 GMT builds)."
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "What should I check when installing on an NH34 GMT movement?",
+            "answer": "Confirm 2.80 mm centre pinion hole clearance and GMT hand stack clearance under your crystal profile before casing up the movement."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

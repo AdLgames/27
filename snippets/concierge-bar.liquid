@@ -1,0 +1,21 @@
+<nav class="concierge-bar" aria-label="Studio navigation bar">
+  <div class="concierge-bar__brand">
+    <span class="concierge-bar__dot" aria-hidden="true"></span>
+    <span class="concierge-bar__label">{{ settings.concierge_label | default: 'London Studio' }}</span>
+  </div>
+  <div class="concierge-bar__links">
+    <a href="{{ routes.root_url }}#studio">Studio</a>
+    <a href="{{ routes.root_url }}#catalogue">Catalogue</a>
+    <a href="{{ routes.root_url }}#specs">Specifications</a>
+    <a href="{{ routes.root_url }}#faq">FAQ</a>
+  </div>
+  <div class="concierge-bar__actions">
+    <button type="button" class="concierge-bar__lume" id="ConciergeLumeBtn" aria-pressed="false" title="Toggle Super-LumiNova preview">
+      <span class="lume-indicator" aria-hidden="true"></span>
+      <span class="concierge-bar__lume-label">Lume</span>
+    </button>
+    <button type="button" class="concierge-bar__bag" data-cart-open>
+      Bag (<span data-cart-count>{{ cart.item_count }}</span>)
+    </button>
+  </div>
+</nav>

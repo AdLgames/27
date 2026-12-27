@@ -1,0 +1,15 @@
+<section class="section-band">
+  <div class="container container--narrow not-found">
+    <p class="mono-meta">Error 404</p>
+    <h1 class="section-title">{{ 'general.404.title' | t }}</h1>
+    <p class="muted-note">{{ 'general.404.subtext' | t }}</p>
+    <a href="{{ routes.root_url }}" class="btn btn--outline">{{ 'general.404.link' | t }}</a>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "404 Not Found",
+  "settings": []
+}
+{% endschema %}
