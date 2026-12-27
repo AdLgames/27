@@ -79,6 +79,20 @@
       "link_specs": "Full specifications",
       "link_faq": "Builder FAQ",
       "link_studio": "Open interactive studio"
+    },
+    "collection": {
+      "prerelease_badge": "Pre-release",
+      "zero_matching": "0 matching",
+      "filter_empty_title": "No matching listings for this filter",
+      "filter_empty_body": "Clear your active filter to view all available watch dials and matched hand-set bundles in this collection.",
+      "clear_filters": "Clear filters",
+      "prerelease_title": "Edition 01/50 (London) — Pre-Release",
+      "prerelease_body": "Small-batch 28.5 mm topographic watch dials are made to order. Register for batch opening alerts or inspect all three finishes and movement options in the interactive 3D studio.",
+      "waitlist_label": "Notify me when Edition 01/50 opens",
+      "waitlist_submit": "Join release list",
+      "waitlist_success": "You are on the Edition 01/50 release list. We will email you when ordering opens.",
+      "inspect_studio": "Inspect in 3D Studio",
+      "contact_studio": "Contact studio"
     }
   }
 }

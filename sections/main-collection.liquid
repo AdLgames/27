@@ -3,10 +3,15 @@
     {% render 'breadcrumbs' %}
     <div class="section-heading-row">
       <div>
-        <p class="eyebrow">Catalogue</p>
         <h1 class="section-title">{%- if collection.handle == 'all' -%}Catalogue{%- else -%}{{ collection.title }}{%- endif -%}</h1>
       </div>
-      <span class="mono-meta">{{ collection.products_count }} {{ collection.products_count | pluralize: 'dial', 'dials' }}</span>
+      {%- if collection.products_count > 0 -%}
+        <span class="mono-meta">{{ collection.products_count }} {{ collection.products_count | pluralize: 'listing', 'listings' }}</span>
+      {%- elsif current_tags != blank or collection.all_products_count > 0 -%}
+        <span class="mono-meta">{{ 'sections.collection.zero_matching' | t }}</span>
+      {%- else -%}
+        <span class="mono-meta">{{ 'sections.collection.prerelease_badge' | t }}</span>
+      {%- endif -%}
     </div>
     {%- if collection.description != blank -%}
       <div class="rte collection-description">{{ collection.description }}</div>
@@ -19,11 +24,103 @@
             {% render 'product-card', product: product %}
           {%- endfor -%}
         </div>
-      {%- else -%}
+      {%- elsif current_tags != blank or collection.all_products_count > 0 -%}
         <div class="empty-state">
-          <h2 class="empty-state__title">No dials listed yet</h2>
-          <p class="empty-state__text">This collection is currently being prepared for release. Inspect the London 28.5 mm dial finishes and movement options in the interactive studio.</p>
-          <a href="{{ routes.root_url }}#studio" class="btn btn--outline">Open interactive studio</a>
+          <h2 class="empty-state__title">{{ 'sections.collection.filter_empty_title' | t }}</h2>
+          <p class="empty-state__text">{{ 'sections.collection.filter_empty_body' | t }}</p>
+          <a href="{{ collection.url }}" class="btn btn--solid">{{ 'sections.collection.clear_filters' | t }}</a>
+        </div>
+      {%- else -%}
+        <div class="empty-state empty-state--split release-sheet">
+          <div class="release-sheet__body">
+            <h2 class="release-sheet__title">{{ 'sections.collection.prerelease_title' | t }}</h2>
+            <p class="release-sheet__copy">{{ 'sections.collection.prerelease_body' | t }}</p>
+
+            <dl class="contact-specs release-sheet__specs">
+              <div class="contact-specs__row">
+                <dt>{{ 'sections.contact.spec_diameter' | t }}</dt>
+                <dd class="mono-meta">28.5 mm</dd>
+              </div>
+              <div class="contact-specs__row">
+                <dt>{{ 'sections.contact.spec_bore' | t }}</dt>
+                <dd class="mono-meta">2.80 mm (NH34 / NH35 / NH38)</dd>
+              </div>
+              <div class="contact-specs__row">
+                <dt>{{ 'sections.contact.spec_layout' | t }}</dt>
+                <dd>No-date, sterile upper dial</dd>
+              </div>
+              <div class="contact-specs__row">
+                <dt>{{ 'sections.contact.spec_pricing' | t }}</dt>
+                <dd class="mono-meta">£39.99 dial / £54.99 bundle</dd>
+              </div>
+            </dl>
+
+            {%- form 'customer', id: 'CatalogueWaitlistForm', class: 'waitlist-form' -%}
+              <input type="hidden" name="contact[tags]" value="edition-01-waitlist">
+
+              {%- if form.posted_successfully? -%}
+                <div class="contact-status" role="status" tabindex="-1">
+                  <p class="contact-status__text">{{ 'sections.collection.waitlist_success' | t }}</p>
+                </div>
+              {%- else -%}
+                {%- if form.errors -%}
+                  <div class="contact-errors" role="alert" tabindex="-1" id="WaitlistFormErrors">
+                    <div class="contact-errors__list">{{ form.errors | default_errors }}</div>
+                  </div>
+                {%- endif -%}
+
+                <label for="WaitlistEmail-{{ section.id }}" class="contact-form__label">{{ 'sections.collection.waitlist_label' | t }}</label>
+                <div class="waitlist-form__row">
+                  <input
+                    id="WaitlistEmail-{{ section.id }}"
+                    type="email"
+                    name="contact[email]"
+                    class="text-input"
+                    autocomplete="email"
+                    spellcheck="false"
+                    autocapitalize="off"
+                    required
+                    aria-required="true"
+                    {% if form.errors %}
+                      aria-invalid="true"
+                      aria-describedby="WaitlistFormErrors"
+                    {% endif %}
+                    value="{{ form.email }}"
+                    placeholder="{{ 'sections.contact.email_placeholder' | t }}"
+                  >
+                  <button type="submit" class="btn btn--solid">{{ 'sections.collection.waitlist_submit' | t }}</button>
+                </div>
+              {%- endif -%}
+            {%- endform -%}
+
+            <div class="release-sheet__actions">
+              <a href="{{ routes.root_url }}#studio" class="btn btn--outline">{{ 'sections.collection.inspect_studio' | t }}</a>
+              <a href="{{ routes.root_url }}#specs" class="link-underline">{{ 'sections.contact.link_specs' | t }}</a>
+              <a href="/pages/contact" class="link-underline">{{ 'sections.collection.contact_studio' | t }}</a>
+            </div>
+          </div>
+
+          <div class="release-sheet__visual">
+            <div class="dial-placeholder dial-placeholder--brass release-sheet__proof" aria-hidden="true">
+              <svg viewBox="0 0 240 240" class="dial-placeholder__svg" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="120" cy="120" r="98" class="dial-placeholder__rim"/>
+                <circle cx="120" cy="120" r="90" class="dial-placeholder__plate"/>
+                <path d="M28 134 C56 122, 74 148, 102 126 C128 104, 148 92, 168 112 C184 128, 198 118, 210 108" class="dial-placeholder__thames"/>
+                <line x1="120" y1="36" x2="120" y2="50" class="dial-placeholder__index"/>
+                <line x1="120" y1="190" x2="120" y2="204" class="dial-placeholder__index"/>
+                <line x1="36" y1="120" x2="50" y2="120" class="dial-placeholder__index"/>
+                <line x1="190" y1="120" x2="204" y2="120" class="dial-placeholder__index"/>
+                <circle cx="120" cy="120" r="8" class="dial-placeholder__pinion"/>
+                <text x="120" y="176" text-anchor="middle" class="dial-placeholder__coord">51.5074° N  28.5 mm</text>
+              </svg>
+              <span class="dial-placeholder__tag">28.5 mm Vector Proof</span>
+            </div>
+            <ul class="release-sheet__swatches" aria-label="Planned Edition 01/50 dial finishes">
+              <li><span class="swatch swatch--brass" aria-hidden="true"></span>Brushed Brass</li>
+              <li><span class="swatch swatch--copper" aria-hidden="true"></span>Brushed Copper</li>
+              <li><span class="swatch swatch--steel" aria-hidden="true"></span>Brushed Silver Steel</li>
+            </ul>
+          </div>
         </div>
       {%- endif -%}
       {%- if paginate.pages > 1 -%}
