@@ -2,11 +2,13 @@
 
 Coding-agent context and brand rules for maintaining the 27700 Studio Shopify Online Store 2.0 theme. Note: this file is repository documentation and is NOT served on the storefront. The public shopping-agent endpoint lives at `templates/agents.md.liquid`.
 
+For design, technical SEO, structured data, and AI Search (GEO/AEO) execution order, rules of precedence, and required finding format, follow **`AI_SEO_PLAYBOOK.md`** at the repository root.
+
 ## Copy & Brand Rules
 - Use British English throughout ("centred", "catalogue", "colour", "fibre-laser", "specialising", "organisation").
 - Never leak admin/developer instructions onto the storefront (e.g. "Publish draft listings", "Upload macro photo in admin", "Draft mockup", "Publish draft", or internal tooling/schema jargon).
 - Avoid generic luxury filler ("pieces", "presale archive", repeated middots `·`). Refer directly to watch dials, bundles, and the catalogue.
-- Keep nav label, URL slug, and breadcrumb terminology consistent (use one consistent term per concept across navigation, anchors/URLs, and breadcrumbs: `Home`, `Studio`, `Catalogue`, `Cartography`, `Specifications`, `FAQ`).
+- Keep nav label, URL slug, and breadcrumb terminology consistent (use one consistent term per concept across navigation, anchors/URLs, and breadcrumbs: `Home`, `Studio`, `Catalogue`, `Cartography`, `Specifications`, `FAQ`, `Contact`).
 
 ## Visual Direction
 - Do NOT pair thin serifs with wide-tracked uppercase grey monospace labels.
@@ -15,12 +17,13 @@ Coding-agent context and brand rules for maintaining the 27700 Studio Shopify On
 - Do not repeat `EPSG:27700` or `EDITION 01/50` in the announcement bar, header, hero, concierge bar, and footer. State each only where it carries substantive meaning.
 
 ## Engineering Guardrails
+- **Staging branch rule:** Run all edits on a staging branch (e.g. `redesign`), never directly on `main`. Preview every batch inside Shopify Admin before merging.
 - Keep Liquid, JSON schema, and CSS edits minimal and scoped to the request.
 - Check mobile viewport sizing on header marks, breadcrumbs, and empty states.
 - Keep `{{ content_for_header }}` inside `<head>` AFTER critical CSS/preloads and NEVER place `Shopify.*` inline JS above it.
 - Keep `{{ content_for_layout }}` inside `<main id="MainContent">`.
 - `templates/agents.md.liquid`, `templates/llms.txt.liquid`, and `templates/llms-full.txt.liquid` render in a restricted Liquid context: ONLY `agents` and `request` are available. Never reference `shop`, `collections`, `products`, `articles`, or `linklists` there, and never embed private emails or phone numbers.
-- Avoid unsupported root directories or extra files outside Shopify's theme structure (other than `.agents/skills/` for workspace agent skills, repo docs `AGENTS.md`/`DESIGN.md`, and `.shopifyignore`, which Shopify's GitHub theme sync ignores).
+- Avoid unsupported root directories or extra files outside Shopify's theme structure (other than `.agents/` for workspace agent skills, repo docs `AGENTS.md`/`AI_SEO_PLAYBOOK.md`/`DESIGN.md`/`PRODUCT.md`, and `.shopifyignore`, which Shopify's GitHub theme sync ignores).
 - Use `structured_data` filter for Product / ProductGroup / Article JSON-LD (`product | structured_data`, `article | structured_data`). Do not duplicate `Product` schema manually.
 - In `config/settings_schema.json`, `theme_info` must define either `theme_support_url` OR `theme_support_email`, never both.
 - All images must use `image_url` + responsive `widths`/`sizes` and explicit dimensions to protect CLS.
