@@ -1,4 +1,6 @@
 .agents/
+.impeccable/
 .shopifyignore
 AGENTS.md
 DESIGN.md
+PRODUCT.md

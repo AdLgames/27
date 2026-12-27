@@ -1,0 +1,455 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-27T12:03:00Z",
+  "title": "Design System: 27700 Studio",
+  "extensions": {
+    "colorMeta": {
+      "thames-navy": {
+        "role": "primary",
+        "displayName": "Thames Navy",
+        "canonical": "#0E2238",
+        "tonalRamp": [
+          "#06101B",
+          "#0E2238",
+          "#1A3757",
+          "#2C5076",
+          "#4B6F95",
+          "#7B98B8",
+          "#B4C6D9",
+          "#E6EDF4"
+        ]
+      },
+      "navy-ink-on-dark": {
+        "role": "primary",
+        "displayName": "Navy Ink on Dark",
+        "canonical": "#F7F5F0",
+        "tonalRamp": [
+          "#24221F",
+          "#423F39",
+          "#656159",
+          "#8B867C",
+          "#B0AAA0",
+          "#D1CCC2",
+          "#EAE6DC",
+          "#F7F5F0"
+        ]
+      },
+      "brushed-brass": {
+        "role": "secondary",
+        "displayName": "Brushed Brass",
+        "canonical": "#B59451",
+        "tonalRamp": [
+          "#2E2411",
+          "#4E3D1C",
+          "#715A2A",
+          "#95783C",
+          "#B59451",
+          "#CCB179",
+          "#E2D1AC",
+          "#F5EFE1"
+        ]
+      },
+      "brushed-copper": {
+        "role": "secondary",
+        "displayName": "Brushed Copper",
+        "canonical": "#A66341",
+        "tonalRamp": [
+          "#2D180E",
+          "#4C2A1A",
+          "#6D3E27",
+          "#8B5134",
+          "#A66341",
+          "#C18566",
+          "#DBB29D",
+          "#F3E4DC"
+        ]
+      },
+      "silver-steel": {
+        "role": "secondary",
+        "displayName": "Silver Steel",
+        "canonical": "#C2C6CC",
+        "tonalRamp": [
+          "#212428",
+          "#3B3F46",
+          "#585E67",
+          "#79808A",
+          "#9DA3AC",
+          "#C2C6CC",
+          "#DFE2E6",
+          "#F3F4F6"
+        ]
+      },
+      "map-parchment": {
+        "role": "neutral",
+        "displayName": "Map Parchment",
+        "canonical": "#F7F5F0",
+        "tonalRamp": [
+          "#24221E",
+          "#403D37",
+          "#625E56",
+          "#878278",
+          "#ACA79C",
+          "#CFCAC0",
+          "#EAE6DC",
+          "#F7F5F0"
+        ]
+      },
+      "survey-stone": {
+        "role": "neutral",
+        "displayName": "Survey Stone",
+        "canonical": "#EFECE4",
+        "tonalRamp": [
+          "#25231E",
+          "#413E36",
+          "#635E53",
+          "#878175",
+          "#ABA598",
+          "#CEC8BC",
+          "#E4DFD4",
+          "#EFECE4"
+        ]
+      },
+      "studio-stage": {
+        "role": "neutral",
+        "displayName": "Studio Stage",
+        "canonical": "#EAE6DC",
+        "tonalRamp": [
+          "#25231E",
+          "#413E35",
+          "#625D51",
+          "#868071",
+          "#A8A293",
+          "#CBC5B7",
+          "#E0DBD0",
+          "#EAE6DC"
+        ]
+      },
+      "map-sheet": {
+        "role": "neutral",
+        "displayName": "Map Sheet",
+        "canonical": "#FCFBF8",
+        "tonalRamp": [
+          "#232220",
+          "#3F3D39",
+          "#605E58",
+          "#85827A",
+          "#AAA79F",
+          "#D0CDC6",
+          "#EBE9E3",
+          "#FCFBF8"
+        ]
+      },
+      "cartographic-ink": {
+        "role": "neutral",
+        "displayName": "Cartographic Ink",
+        "canonical": "#181A1B",
+        "tonalRamp": [
+          "#0E1011",
+          "#181A1B",
+          "#2D3032",
+          "#474B4E",
+          "#696E72",
+          "#94999D",
+          "#C7CBCF",
+          "#EFF1F2"
+        ]
+      },
+      "muted-slate": {
+        "role": "neutral",
+        "displayName": "Muted Slate",
+        "canonical": "#55595E",
+        "tonalRamp": [
+          "#1C1E20",
+          "#33363A",
+          "#55595E",
+          "#6F747A",
+          "#8D9299",
+          "#B0B4BA",
+          "#D5D8DC",
+          "#F0F1F3"
+        ]
+      },
+      "survey-hairline": {
+        "role": "neutral",
+        "displayName": "Survey Hairline",
+        "canonical": "#D8D3C8",
+        "tonalRamp": [
+          "#272520",
+          "#444139",
+          "#656156",
+          "#888376",
+          "#ABA598",
+          "#C5C0B4",
+          "#D8D3C8",
+          "#F1EFEA"
+        ]
+      },
+      "lume-night-ground": {
+        "role": "lume",
+        "displayName": "Lume Night Ground",
+        "canonical": "#070C14",
+        "tonalRamp": [
+          "#04070C",
+          "#070C14",
+          "#121D2E",
+          "#21324D",
+          "#364E70",
+          "#5B7499",
+          "#9BB0CC",
+          "#DCE5F0"
+        ]
+      },
+      "lume-night-border": {
+        "role": "lume",
+        "displayName": "Lume Night Border",
+        "canonical": "#1B293C",
+        "tonalRamp": [
+          "#0B121B",
+          "#1B293C",
+          "#2C415C",
+          "#425D80",
+          "#5E7CA1",
+          "#85A0C0",
+          "#B7C8DC",
+          "#E4ECF4"
+        ]
+      },
+      "lume-night-meta": {
+        "role": "lume",
+        "displayName": "Lume Night Meta",
+        "canonical": "#8AA1BD",
+        "tonalRamp": [
+          "#19222E",
+          "#2E3E52",
+          "#465D78",
+          "#65809E",
+          "#8AA1BD",
+          "#ABC0D6",
+          "#CFDCE9",
+          "#EDF2F7"
+        ]
+      },
+      "lume-glow": {
+        "role": "lume",
+        "displayName": "Lume Glow",
+        "canonical": "#7BF5DF",
+        "tonalRamp": [
+          "#0D2E29",
+          "#174E46",
+          "#237368",
+          "#359B8D",
+          "#52C7B7",
+          "#7BF5DF",
+          "#B4F9EC",
+          "#E5FDF8"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Homepage Watch Studio hero headline (.watch-studio__title)."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section titles and product/collection/page h1 headings (.section-title, .product-detail__title)."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Card headings, craft pillar titles, FAQ summaries, empty-state titles, and bag line items."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Editorial descriptions, FAQ answers, and product copy (48ch–62ch measure)."
+      },
+      "eyebrow": {
+        "displayName": "Eyebrow",
+        "purpose": "Sentence-case Thames Navy section kickers and studio control headings (.eyebrow)."
+      },
+      "ui-control": {
+        "displayName": "UI Control",
+        "purpose": "Primary navigation links, header actions, buttons, studio chips, breadcrumbs, and concierge controls."
+      },
+      "mono-meta": {
+        "displayName": "Mono Meta",
+        "purpose": "Coordinates, dimensions, document codes, SKUs, variant counts, dates, and pagination strictly."
+      },
+      "price": {
+        "displayName": "Price",
+        "purpose": "Tabular-numeral product and bundle pricing displays (.price-display)."
+      }
+    },
+    "shadows": [
+      {
+        "name": "concierge-ambient",
+        "value": "0 12px 32px rgba(14, 34, 56, 0.08)",
+        "purpose": "Subtle ambient separation for the fixed floating concierge bar only."
+      },
+      {
+        "name": "lume-glow-halo",
+        "value": "0 0 8px #7BF5DF",
+        "purpose": "Active Super-LumiNova indicator dot halo when html[data-lume=\"night\"] is active."
+      }
+    ],
+    "motion": [
+      {
+        "name": "control-transition",
+        "value": "0.2s ease",
+        "purpose": "Button and studio chip background, ink, and border transitions."
+      },
+      {
+        "name": "drawer-slide",
+        "value": "0.3s ease",
+        "purpose": "Slide-over bag drawer horizontal reveal with 0.25s backdrop opacity."
+      },
+      {
+        "name": "stage-lume-shift",
+        "value": "0.55s ease",
+        "purpose": "Daylight Studio Stage to Night Lume Ground transition."
+      },
+      {
+        "name": "media-zoom",
+        "value": "0.4s ease",
+        "purpose": "Restrained 1.03x hover scale on product card photography."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "tablet",
+        "value": "1099px"
+      },
+      {
+        "name": "mobile",
+        "value": "749px"
+      },
+      {
+        "name": "compact-phone",
+        "value": "420px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Solid Button",
+      "kind": "button",
+      "refersTo": "button-solid",
+      "description": "Primary action button in Cartographic Ink transitioning to Thames Navy on hover.",
+      "html": "<button type=\"button\" class=\"ds-btn-solid\">Browse catalogue</button>",
+      "css": ".ds-btn-solid { display: inline-flex; align-items: center; justify-content: center; padding: 12px 22px; font-family: \"Helvetica Neue\", \"Inter\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Arial, sans-serif; font-size: 0.88rem; font-weight: 500; letter-spacing: 0.01em; border-radius: 0; border: 1px solid #181A1B; background: #181A1B; color: #F7F5F0; cursor: pointer; transition: background-color 0.2s ease, border-color 0.2s ease; } .ds-btn-solid:hover { background: #0E2238; border-color: #0E2238; } .ds-btn-solid:focus-visible { outline: 2px solid #0E2238; outline-offset: 2px; } .ds-btn-solid:active { opacity: 0.9; }"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Secondary action button with 1px Cartographic Ink rule and full inversion on hover.",
+      "html": "<button type=\"button\" class=\"ds-btn-outline\">Specifications</button>",
+      "css": ".ds-btn-outline { display: inline-flex; align-items: center; justify-content: center; padding: 12px 22px; font-family: \"Helvetica Neue\", \"Inter\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Arial, sans-serif; font-size: 0.88rem; font-weight: 500; letter-spacing: 0.01em; border-radius: 0; border: 1px solid #181A1B; background: transparent; color: #181A1B; cursor: pointer; transition: background-color 0.2s ease, color 0.2s ease; } .ds-btn-outline:hover { background: #181A1B; color: #F7F5F0; } .ds-btn-outline:focus-visible { outline: 2px solid #0E2238; outline-offset: 2px; } .ds-btn-outline:active { opacity: 0.9; }"
+    },
+    {
+      "name": "Studio Finish Chips",
+      "kind": "chip",
+      "refersTo": "studio-chip",
+      "description": "Segmented alloy and movement selector chips with 10px square metallic swatches.",
+      "html": "<div class=\"ds-chips\"><button type=\"button\" class=\"ds-chip ds-chip--active\"><span class=\"ds-swatch ds-swatch--brass\"></span>Brass</button><button type=\"button\" class=\"ds-chip\"><span class=\"ds-swatch ds-swatch--copper\"></span>Copper</button><button type=\"button\" class=\"ds-chip\"><span class=\"ds-swatch ds-swatch--steel\"></span>Silver Steel</button></div>",
+      "css": ".ds-chips { display: flex; flex-wrap: wrap; gap: 8px; } .ds-chip { display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; background: #FCFBF8; color: #181A1B; border: 1px solid #D8D3C8; border-radius: 0; font-family: \"Helvetica Neue\", \"Inter\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Arial, sans-serif; font-size: 0.84rem; font-weight: 500; cursor: pointer; transition: border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease; } .ds-chip:hover { border-color: #181A1B; } .ds-chip:focus-visible { outline: 2px solid #0E2238; outline-offset: 2px; } .ds-chip--active { background: #181A1B; color: #F7F5F0; border-color: #181A1B; } .ds-swatch { width: 10px; height: 10px; border: 1px solid rgba(0, 0, 0, 0.2); display: inline-block; } .ds-swatch--brass { background: #B59451; } .ds-swatch--copper { background: #A66341; } .ds-swatch--steel { background: #C2C6CC; }"
+    },
+    {
+      "name": "Product Card",
+      "kind": "card",
+      "refersTo": "product-card",
+      "description": "Map Sheet catalogue tile pairing recessed Studio Stage media with tabular pricing.",
+      "html": "<article class=\"ds-card\"><div class=\"ds-card__media\"><svg viewBox=\"0 0 120 120\" class=\"ds-card__svg\" aria-hidden=\"true\"><circle cx=\"60\" cy=\"60\" r=\"48\" fill=\"none\" stroke=\"#222\" stroke-width=\"1\"/><circle cx=\"60\" cy=\"60\" r=\"44\" fill=\"#C8AA6A\" stroke=\"#181A1B\" stroke-width=\"0.8\"/><path d=\"M16 66 C32 60, 42 74, 56 62 C70 50, 82 46, 94 56 C100 62, 106 58, 112 54\" fill=\"none\" stroke=\"#0E2238\" stroke-width=\"6\" stroke-linecap=\"round\"/></svg></div><div class=\"ds-card__meta\"><p class=\"ds-card__eyebrow\">Watch Dial</p><h3 class=\"ds-card__title\">London Edition 01/50 — Brushed Brass</h3><div class=\"ds-card__row\"><span class=\"ds-card__price\">£39.99</span><span class=\"ds-card__meta-mono\">2 options</span></div></div></article>",
+      "css": ".ds-card { max-width: 280px; border: 1px solid #D8D3C8; background: #FCFBF8; color: #181A1B; font-family: \"Helvetica Neue\", \"Inter\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Arial, sans-serif; } .ds-card__media { aspect-ratio: 1 / 1; background: #EAE6DC; border-bottom: 1px solid #D8D3C8; display: flex; align-items: center; justify-content: center; padding: 18px; } .ds-card__svg { width: 82%; height: 82%; } .ds-card__meta { padding: 20px; } .ds-card__eyebrow { margin: 0 0 6px; font-size: 0.8rem; font-weight: 600; color: #0E2238; } .ds-card__title { margin: 0 0 14px; font-size: 1.08rem; font-weight: 500; line-height: 1.3; letter-spacing: -0.015em; } .ds-card__row { display: flex; justify-content: space-between; align-items: baseline; } .ds-card__price { font-family: \"SFMono-Regular\", Consolas, Menlo, monospace; font-size: 0.92rem; font-variant-numeric: tabular-nums; } .ds-card__meta-mono { font-family: \"SFMono-Regular\", Consolas, Menlo, monospace; font-size: 0.76rem; color: #55595E; }"
+    },
+    {
+      "name": "Empty State Panel",
+      "kind": "custom",
+      "refersTo": "empty-state",
+      "description": "Customer-facing holding panel for empty collections, search, bag, and notes.",
+      "html": "<div class=\"ds-empty\"><h2 class=\"ds-empty__title\">No dials listed yet</h2><p class=\"ds-empty__text\">This collection is currently being prepared for release. Inspect the London 28.5 mm dial finishes and movement options in the interactive studio.</p><a href=\"#studio\" class=\"ds-empty__btn\">Open interactive studio</a></div>",
+      "css": ".ds-empty { background: #FCFBF8; border: 1px solid #D8D3C8; padding: 32px 28px; max-width: 520px; color: #181A1B; font-family: \"Helvetica Neue\", \"Inter\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Arial, sans-serif; } .ds-empty__title { margin: 0 0 8px; font-size: 1.2rem; font-weight: 500; letter-spacing: -0.015em; } .ds-empty__text { margin: 0 0 20px; color: #55595E; font-size: 0.94rem; line-height: 1.6; } .ds-empty__btn { display: inline-flex; padding: 11px 20px; border: 1px solid #181A1B; color: #181A1B; text-decoration: none; font-size: 0.88rem; font-weight: 500; transition: background-color 0.2s ease, color 0.2s ease; } .ds-empty__btn:hover { background: #181A1B; color: #F7F5F0; } .ds-empty__btn:focus-visible { outline: 2px solid #0E2238; outline-offset: 2px; }"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Sharp 0px Map Sheet input field with Survey Hairline border and Thames Navy focus ring.",
+      "html": "<input type=\"search\" class=\"ds-input\" placeholder=\"Search dials, finishes, movements\" aria-label=\"Search catalogue\">",
+      "css": ".ds-input { width: 100%; max-width: 360px; padding: 11px 14px; border: 1px solid #D8D3C8; border-radius: 0; background: #FCFBF8; color: #181A1B; font-family: \"Helvetica Neue\", \"Inter\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Arial, sans-serif; font-size: 0.94rem; } .ds-input:focus-visible { outline: 2px solid #0E2238; outline-offset: 2px; }"
+    },
+    {
+      "name": "Breadcrumbs",
+      "kind": "nav",
+      "refersTo": "site-header",
+      "description": "Wrapping sentence-case neo-grotesque breadcrumb trail aligned with navigation labels.",
+      "html": "<nav class=\"ds-breadcrumbs\" aria-label=\"Breadcrumb\"><a href=\"#\">Home</a><span>/</span><a href=\"#\">Catalogue</a><span>/</span><span class=\"ds-breadcrumbs__current\" aria-current=\"page\">London Edition 01/50 — Brushed Brass</span></nav>",
+      "css": ".ds-breadcrumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; font-family: \"Helvetica Neue\", \"Inter\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Arial, sans-serif; font-size: 0.84rem; color: #55595E; } .ds-breadcrumbs a { color: inherit; text-decoration: none; } .ds-breadcrumbs a:hover { color: #181A1B; text-decoration: underline; text-underline-offset: 3px; } .ds-breadcrumbs a:focus-visible { outline: 2px solid #0E2238; outline-offset: 2px; } .ds-breadcrumbs__current { color: #181A1B; font-weight: 500; }"
+    },
+    {
+      "name": "Floating Concierge Bar",
+      "kind": "nav",
+      "refersTo": "concierge-bar",
+      "description": "Fixed bottom translucent studio navigation dock with lume toggle and bag trigger.",
+      "html": "<nav class=\"ds-concierge\" aria-label=\"Studio navigation bar\"><span class=\"ds-concierge__brand\"><span class=\"ds-concierge__dot\"></span>London Studio</span><div class=\"ds-concierge__links\"><a href=\"#studio\">Studio</a><a href=\"#catalogue\">Catalogue</a><a href=\"#specs\">Specifications</a><a href=\"#faq\">FAQ</a></div><div class=\"ds-concierge__actions\"><button type=\"button\" class=\"ds-concierge__lume\"><span class=\"ds-concierge__lume-dot\"></span>Lume</button><button type=\"button\" class=\"ds-concierge__bag\">Bag (0)</button></div></nav>",
+      "css": ".ds-concierge { display: inline-flex; align-items: center; gap: 20px; padding: 10px 18px; background: rgba(252, 251, 248, 0.94); border: 1px solid #181A1B; box-shadow: 0 12px 32px rgba(14, 34, 56, 0.08); font-family: \"Helvetica Neue\", \"Inter\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Arial, sans-serif; color: #181A1B; } .ds-concierge__brand { display: inline-flex; align-items: center; gap: 8px; font-size: 0.82rem; font-weight: 600; } .ds-concierge__dot { width: 6px; height: 6px; background: #0E2238; display: inline-block; } .ds-concierge__links { display: inline-flex; gap: 16px; } .ds-concierge__links a { font-size: 0.82rem; font-weight: 500; color: inherit; text-decoration: none; } .ds-concierge__links a:hover { text-decoration: underline; text-underline-offset: 3px; } .ds-concierge__actions { display: inline-flex; gap: 8px; } .ds-concierge__lume, .ds-concierge__bag { padding: 6px 12px; font-family: inherit; font-size: 0.82rem; font-weight: 500; border-radius: 0; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; } .ds-concierge__lume { background: transparent; border: 1px solid #D8D3C8; color: #181A1B; } .ds-concierge__lume:hover { border-color: #181A1B; } .ds-concierge__bag { background: #181A1B; border: 1px solid #181A1B; color: #F7F5F0; } .ds-concierge__bag:hover { background: #0E2238; border-color: #0E2238; } .ds-concierge__lume-dot { width: 7px; height: 7px; border-radius: 50%; background: #C2C6CC; display: inline-block; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Ordnance Survey Instrument Sheet",
+    "overview": "27700 Studio translates the discipline of a British Ordnance Survey map sheet and a watchmaker's technical drawing into a calm, warm-paper storefront. Instead of sterile gallery white or decorative heritage ornament, every surface behaves like physical paper stock—warm map parchment grounds, deeper survey-stone architectural bands, and crisp off-white map sheets separated by fine 1px cartographic gridlines. The dial itself carries the texture and craft; the surrounding interface stays quiet, exact, and immediately scannable by builders checking tolerances.\n\nThis system explicitly rejects generic watch-industry luxury clichés. Thin display serifs paired with wide-tracked uppercase grey monospace labels are banned, as are pure `#FFFFFF` page canvases, ornamental middot chains (`·`), and repeated provenance stamps across every chrome band. One clean neo-grotesque sans carries all headings, navigation, labels, and controls, while monospace is withheld strictly for coordinates, dimensions, document references, SKUs, and tabular prices so technical telemetry reads as genuine instrument data rather than aesthetic wallpaper.",
+    "keyCharacteristics": [
+      "Warm map-paper tonal layering (`#F7F5F0` parchment, `#EFECE4` survey stone, `#FCFBF8` map sheet) with zero pure-white backgrounds.",
+      "Single neo-grotesque sans voice across headings, navigation, eyebrows, and buttons; monospace strictly for telemetry and numerals.",
+      "Sharp `0px` architectural geometry, 1px hairline survey rules, and restrained British horological pacing.",
+      "Deep Thames navy lacquer (`#0E2238`) as the sole structural accent, paired with genuine metallic alloy cues (Brushed Brass, Brushed Copper, Silver Steel)."
+    ],
+    "rules": [
+      {
+        "name": "The Zero-Sterile-White Rule",
+        "body": "Never set page, card, drawer, input, or modal backgrounds to pure `#FFFFFF`; step exclusively across Map Parchment (`#F7F5F0`), Survey Stone (`#EFECE4`), Studio Stage (`#EAE6DC`), and Map Sheet (`#FCFBF8`). Audit test: a search for `#FFF` or `#FFFFFF` in `assets/base.css` and `config/settings_data.json` returns zero matches.",
+        "section": "colors"
+      },
+      {
+        "name": "The Single Accent Rule",
+        "body": "Reserve Thames Navy (`#0E2238`) for structural anchors (announcement bar, eyebrows, focus rings, solid-button hover) and keep alloy colours (`#B59451`, `#A66341`, `#C2C6CC`) strictly on product swatches and dial renderings.",
+        "section": "colors"
+      },
+      {
+        "name": "The No-Serif-Plus-Mono-Cliché Rule",
+        "body": "Never pair thin serif headings with wide-tracked uppercase grey monospace labels. All navigation, eyebrows, buttons, chips, breadcrumbs, and table parameter names use the neo-grotesque sans font in normal or sentence case.",
+        "section": "typography"
+      },
+      {
+        "name": "The Telemetry Quarantine Rule",
+        "body": "Use `.mono-meta` only for coordinates, physical dimensions, SKUs, dates, document references, pagination numbers, and tabular prices—never for sentences, buttons, or navigation items.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat-Sheet Rule",
+        "body": "Never apply drop shadows to product cards, story pillars, empty states, buttons, or form controls. Establish separation exclusively through the four warm paper tones and 1px survey borders.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do use British English throughout all customer-facing copy, schema labels, and technical reference templates (`centred`, `catalogue`, `colour`, `fibre-laser`, `specialising`, `organisation`).",
+      "Do keep navigation labels, anchor slugs, and breadcrumb trails identical (`Home`, `Studio`, `Catalogue`, `Cartography`, `Specifications`, `FAQ`).",
+      "Do step surfaces across Map Parchment (`#F7F5F0`), Survey Stone (`#EFECE4`), Studio Stage (`#EAE6DC`), and Map Sheet (`#FCFBF8`) with `1px solid #D8D3C8` borders.",
+      "Do reserve `.mono-meta` (`var(--font-mono)`) strictly for coordinates, dimensions, SKUs, document codes, dates, and tabular prices.",
+      "Do verify mobile viewport fit at `749px` and `420px` whenever changing header marks, breadcrumbs, HUD overlays, or `.empty-state` panels.",
+      "Do respect `prefers-reduced-motion: reduce` across CSS transitions and 3D Watch Studio auto-rotation."
+    ],
+    "donts": [
+      "Don't pair thin serifs with wide-tracked uppercase grey monospace labels anywhere in the theme.",
+      "Don't use pure `#FFFFFF` as a page, card, input, or drawer surface.",
+      "Don't repeat `EPSG:27700` or `EDITION 01/50` across the announcement bar, header subtitle, concierge bar, 404 page, and footer; state each only where it carries substantive meaning.",
+      "Don't leak admin, draft, or developer instructions onto the storefront (`Publish draft listings`, `UPLOAD MACRO PHOTO IN ADMIN`, `DRAFT MOCKUP`, `Draft preview`, or internal tooling terms).",
+      "Don't use generic luxury filler (`pieces`, `presale archive`) or middot chains (`·` / `&middot;`) as decorative separators.",
+      "Don't add rounded corners (`border-radius > 0`) or drop shadows to cards, buttons, chips, or inputs."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "1dc709c33d402f219c396d6a6683fcfd898f915ddc8bacdad9c8ee8f755c4622"
+  }
+}
