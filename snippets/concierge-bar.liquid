@@ -1,12 +1,7 @@
 <nav class="concierge-bar" aria-label="Watch studio quick bar">
-  <div class="concierge-bar__brand">
-    <span class="concierge-bar__dot" aria-hidden="true"></span>
-    <span class="concierge-bar__label">{{ settings.concierge_label | default: 'London Studio' }}</span>
-  </div>
+  <span class="concierge-bar__label">{{ settings.concierge_label | default: 'London Studio' }}</span>
   <div class="concierge-bar__links">
-    <a href="{{ routes.root_url }}#studio">Studio</a>
-    <a href="{{ routes.all_products_collection_url }}">Catalogue</a>
-    <a href="{{ routes.root_url }}#specs">Specifications</a>
+    <a href="{{ routes.root_url }}#studio">3D Dial</a>
     <a href="{{ routes.root_url }}#faq">FAQ</a>
   </div>
   <div class="concierge-bar__actions">

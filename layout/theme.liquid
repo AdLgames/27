@@ -76,7 +76,7 @@
 
   {% render 'structured-data' %}
 </head>
-<body class="template-{{ template.name | handle }}{% if template.suffix %} template-{{ template.name | handle }}-{{ template.suffix | handle }}{% endif %}">
+<body class="template-{{ template.name | handle }}{% if template.suffix %} template-{{ template.name | handle }}-{{ template.suffix | handle }}{% endif %}{% if settings.enable_concierge_bar and request.page_type == 'index' %} has-concierge-bar{% endif %}">
   <a class="skip-link visually-hidden" href="#MainContent">{{ 'general.accessibility.skip_to_content' | t }}</a>
 
   {% sections 'header-group' %}
