@@ -26,16 +26,32 @@
       <ul class="site-nav__list">
         {%- if section.settings.menu != blank and section.settings.menu.links.size > 0 -%}
           {%- for link in section.settings.menu.links -%}
-            <li>
-              <a href="{{ link.url }}" class="site-nav__link"{% if link.current %} aria-current="page"{% endif %}>{{ link.title }}</a>
+            <li class="site-nav__item">
+              {%- if link.links.size > 0 -%}
+                <details class="site-nav__dropdown">
+                  <summary class="site-nav__link site-nav__summary"{% if link.child_active %} aria-current="true"{% endif %}>
+                    <span>{{ link.title }}</span>
+                    <span class="site-nav__caret" aria-hidden="true"></span>
+                  </summary>
+                  <ul class="site-nav__submenu">
+                    {%- for child_link in link.links -%}
+                      <li>
+                        <a href="{{ child_link.url }}" class="site-nav__sublink"{% if child_link.current %} aria-current="page"{% endif %}>{{ child_link.title }}</a>
+                      </li>
+                    {%- endfor -%}
+                  </ul>
+                </details>
+              {%- else -%}
+                <a href="{{ link.url }}" class="site-nav__link"{% if link.current %} aria-current="page"{% endif %}>{{ link.title }}</a>
+              {%- endif -%}
             </li>
           {%- endfor -%}
         {%- else -%}
-          <li><a href="{{ routes.root_url }}#studio" class="site-nav__link">Studio</a></li>
-          <li><a href="{{ routes.all_products_collection_url }}" class="site-nav__link">Catalogue</a></li>
-          <li><a href="{{ routes.root_url }}#cartography" class="site-nav__link">Cartography</a></li>
-          <li><a href="{{ routes.root_url }}#specs" class="site-nav__link">Specifications</a></li>
-          <li><a href="/pages/contact" class="site-nav__link">Contact</a></li>
+          <li class="site-nav__item"><a href="{{ routes.root_url }}#studio" class="site-nav__link">Studio</a></li>
+          <li class="site-nav__item"><a href="{{ routes.all_products_collection_url }}" class="site-nav__link"{% if request.page_type == 'collection' or request.page_type == 'list-collections' %} aria-current="page"{% endif %}>Catalogue</a></li>
+          <li class="site-nav__item"><a href="{{ routes.root_url }}#cartography" class="site-nav__link">Cartography</a></li>
+          <li class="site-nav__item"><a href="{{ routes.root_url }}#specs" class="site-nav__link">Specifications</a></li>
+          <li class="site-nav__item"><a href="/pages/contact" class="site-nav__link"{% if request.page_type == 'page' and page.handle == 'contact' %} aria-current="page"{% endif %}>Contact</a></li>
         {%- endif -%}
       </ul>
     </nav>
@@ -51,7 +67,16 @@
           Bag (<span data-cart-count>{{ cart.item_count }}</span>)
         </a>
       {%- endif -%}
-      <button type="button" class="mobile-menu-toggle" id="MobileMenuToggle" aria-expanded="false" aria-controls="SiteNav" aria-label="{{ 'general.accessibility.open_menu' | t }}">
+      <button
+        type="button"
+        class="mobile-menu-toggle"
+        id="MobileMenuToggle"
+        aria-expanded="false"
+        aria-controls="SiteNav"
+        aria-label="{{ 'general.accessibility.open_menu' | t }}"
+        data-label-open="{{ 'general.accessibility.open_menu' | t }}"
+        data-label-close="{{ 'general.accessibility.close_menu' | t }}"
+      >
         <span></span><span></span>
       </button>
     </div>
@@ -65,8 +90,7 @@
     {
       "type": "link_list",
       "id": "menu",
-      "label": "Navigation menu",
-      "default": "main-menu"
+      "label": "Navigation menu"
     }
   ]
 }

@@ -1,4 +1,4 @@
-<div class="cart-drawer" id="CartDrawer" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="CartDrawerTitle">
+<div class="cart-drawer" id="CartDrawer" aria-hidden="true" inert role="dialog" aria-modal="true" aria-labelledby="CartDrawerTitle">
   <div class="cart-drawer__backdrop" data-cart-close></div>
   <div class="cart-drawer__panel">
     <div class="cart-drawer__header">
@@ -6,10 +6,10 @@
         <p class="eyebrow">27700 Studio</p>
         <h2 id="CartDrawerTitle" class="cart-drawer__title">{{ 'sections.cart.title' | t }}</h2>
       </div>
-      <button type="button" class="btn-icon" data-cart-close aria-label="{{ 'general.accessibility.close' | t }}">&times;</button>
+      <button type="button" class="btn-icon" data-cart-close data-cart-initial-focus aria-label="{{ 'general.accessibility.close' | t }}">&times;</button>
     </div>
-    <div class="cart-drawer__body" id="CartDrawerBody">
-      <p class="cart-drawer__empty">{{ 'sections.cart.empty' | t }}</p>
+    <div class="cart-drawer__body" id="CartDrawerBody" aria-live="polite" aria-busy="false">
+      <p class="cart-drawer__empty muted-note">{{ 'sections.cart.empty' | t }}</p>
     </div>
     <div class="cart-drawer__footer" id="CartDrawerFooter">
       <div class="cart-drawer__subtotal">

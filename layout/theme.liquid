@@ -91,7 +91,7 @@
     {% render 'cart-drawer' %}
   {%- endif -%}
 
-  {%- if settings.enable_concierge_bar -%}
+  {%- if settings.enable_concierge_bar and request.page_type == 'index' -%}
     {% render 'concierge-bar' %}
   {%- endif -%}
 

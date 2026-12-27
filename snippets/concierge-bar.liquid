@@ -1,4 +1,4 @@
-<nav class="concierge-bar" aria-label="Studio navigation bar">
+<nav class="concierge-bar" aria-label="Watch studio quick bar">
   <div class="concierge-bar__brand">
     <span class="concierge-bar__dot" aria-hidden="true"></span>
     <span class="concierge-bar__label">{{ settings.concierge_label | default: 'London Studio' }}</span>
@@ -10,12 +10,19 @@
     <a href="{{ routes.root_url }}#faq">FAQ</a>
   </div>
   <div class="concierge-bar__actions">
-    <button type="button" class="concierge-bar__lume" id="ConciergeLumeBtn" aria-pressed="false" title="Toggle Super-LumiNova preview">
+    <button type="button" class="concierge-bar__lume" id="ConciergeLumeBtn" aria-pressed="false" aria-label="Toggle Super-LumiNova night preview">
       <span class="lume-indicator" aria-hidden="true"></span>
       <span class="concierge-bar__lume-label">Lume</span>
     </button>
-    <button type="button" class="concierge-bar__bag" data-cart-open>
-      Bag (<span data-cart-count>{{ cart.item_count }}</span>)
-    </button>
+    {%- if settings.enable_cart_drawer -%}
+      <button type="button" class="concierge-bar__bag" data-cart-open aria-haspopup="dialog" aria-controls="CartDrawer">
+        Bag (<span data-cart-count>{{ cart.item_count }}</span>)
+      </button>
+    {%- else -%}
+      <a href="{{ routes.cart_url }}" class="concierge-bar__bag">
+        Bag (<span data-cart-count>{{ cart.item_count }}</span>)
+      </a>
+    {%- endif -%}
   </div>
+  <span class="visually-hidden" id="StudioLumeStatus" aria-live="polite"></span>
 </nav>
