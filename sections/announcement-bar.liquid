@@ -4,8 +4,7 @@
       <p class="announcement-bar__text">
         {%- if section.settings.link != blank -%}
           <a href="{{ section.settings.link }}" class="announcement-bar__link">
-            <span>{{ section.settings.text }}</span>
-            <span aria-hidden="true">&rarr;</span>
+            {{ section.settings.text }}<span aria-hidden="true">&nbsp;&rarr;</span>
           </a>
         {%- else -%}
           {{ section.settings.text }}
@@ -29,7 +28,7 @@
       "type": "text",
       "id": "text",
       "label": "Announcement text",
-      "default": "Small-batch made to order — 28.5 mm London dials (£39.99) & matched hand-set bundles (£54.99)"
+      "default": "Made to order — 28.5 mm London dials (£39.99) & bundles (£54.99)"
     },
     {
       "type": "url",

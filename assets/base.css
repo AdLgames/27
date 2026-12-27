@@ -9,7 +9,6 @@ body {
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
 }
-body.has-concierge-bar { padding-bottom: 92px; }
 [id] { scroll-margin-top: 84px; }
 
 img { max-width: 100%; height: auto; display: block; }
@@ -121,11 +120,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, select:focus-visib
   letter-spacing: 0.01em;
 }
 .announcement-bar__link {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 6px;
+  display: inline;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -397,6 +392,8 @@ html[data-lume="night"] .watch-studio__stage .mono-meta { color: #8AA1BD; }
 .faq-item__a { padding: 0 0 22px; color: var(--color-muted); max-width: 62ch; }
 .faq-item__a p { margin: 0; }
 
+.collection-description { margin-bottom: 28px; }
+
 /* Empty States */
 .empty-state {
   background: var(--color-card, #FCFBF8);
@@ -570,7 +567,8 @@ html[data-lume="night"] .watch-studio__stage .mono-meta { color: #8AA1BD; }
 .pagination { margin-top: 40px; display: flex; gap: 12px; justify-content: center; font-family: var(--font-mono); font-size: 0.8rem; }
 
 /* Footer */
-.site-footer { padding: 64px 0 40px; background: var(--color-header-bg, #EFECE4); }
+.site-footer { padding: 64px 0 max(40px, env(safe-area-inset-bottom)); background: var(--color-header-bg, #EFECE4); }
+body.has-concierge-bar .site-footer { padding-bottom: calc(112px + env(safe-area-inset-bottom)); }
 .site-footer__grid { display: grid; grid-template-columns: 1.4fr 0.8fr 0.8fr; gap: 40px; margin-bottom: 40px; }
 .site-footer__copy { color: var(--color-muted); max-width: 38ch; margin: 16px 0 0; }
 .site-footer__links { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 10px; }
@@ -632,7 +630,7 @@ body.is-drawer-open { overflow: hidden; }
 
 /* Homepage Watch Studio Quick Bar */
 .concierge-bar {
-  position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%);
+  position: fixed; left: 50%; bottom: max(18px, env(safe-area-inset-bottom)); transform: translateX(-50%);
   z-index: 35;
   display: flex; align-items: center; gap: 18px;
   padding: 8px 16px;
