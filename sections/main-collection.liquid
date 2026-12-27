@@ -21,7 +21,7 @@
       {%- if collection.products.size > 0 -%}
         <div class="product-grid">
           {%- for product in collection.products -%}
-            {% render 'product-card', product: product %}
+            {% render 'product-card', product: product, heading_tag: 'h2' %}
           {%- endfor -%}
         </div>
       {%- elsif current_tags != blank or collection.all_products_count > 0 -%}
@@ -93,10 +93,11 @@
               {%- endif -%}
             {%- endform -%}
 
+            {%- assign contact_page_url = pages['contact'].url | default: '/pages/contact' -%}
             <div class="release-sheet__actions">
               <a href="{{ routes.root_url }}#studio" class="btn btn--outline">{{ 'sections.collection.inspect_studio' | t }}</a>
               <a href="{{ routes.root_url }}#specs" class="link-underline">{{ 'sections.contact.link_specs' | t }}</a>
-              <a href="/pages/contact" class="link-underline">{{ 'sections.collection.contact_studio' | t }}</a>
+              <a href="{{ contact_page_url }}" class="link-underline">{{ 'sections.collection.contact_studio' | t }}</a>
             </div>
           </div>
 

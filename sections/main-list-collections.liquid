@@ -1,14 +1,13 @@
 <section class="section-band">
   <div class="container">
     {% render 'breadcrumbs' %}
-    <p class="eyebrow">Catalogue</p>
-    <h1 class="section-title">Collections</h1>
+    <h1 class="section-title">Catalogue</h1>
     {%- if collections.size > 0 -%}
       <div class="product-grid">
         {%- for col in collections -%}
           <article class="product-card">
             <div class="product-card__meta">
-              <p class="eyebrow">{{ col.products_count }} {{ col.products_count | pluralize: 'dial', 'dials' }}</p>
+              <p class="mono-meta">{{ col.products_count }} {{ col.products_count | pluralize: 'listing', 'listings' }}</p>
               <h2 class="product-card__title"><a href="{{ col.url }}">{{ col.title }}</a></h2>
               <div class="product-card__actions">
                 <a href="{{ col.url }}" class="btn btn--outline btn--full">View collection</a>

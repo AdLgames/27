@@ -58,7 +58,8 @@
           <li class="site-nav__item"><a href="{{ routes.all_products_collection_url }}" class="site-nav__link"{% if request.page_type == 'collection' or request.page_type == 'list-collections' %} aria-current="page"{% endif %}>Catalogue</a></li>
           <li class="site-nav__item"><a href="{{ routes.root_url }}#cartography" class="site-nav__link">Cartography</a></li>
           <li class="site-nav__item"><a href="{{ routes.root_url }}#specs" class="site-nav__link">Specifications</a></li>
-          <li class="site-nav__item"><a href="/pages/contact" class="site-nav__link"{% if request.page_type == 'page' and page.handle == 'contact' %} aria-current="page"{% endif %}>Contact</a></li>
+          {%- assign contact_page_url = pages['contact'].url | default: '/pages/contact' -%}
+          <li class="site-nav__item"><a href="{{ contact_page_url }}" class="site-nav__link"{% if request.page_type == 'page' and page.handle == 'contact' %} aria-current="page"{% endif %}>Contact</a></li>
         {%- endif -%}
       </ul>
     </nav>

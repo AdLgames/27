@@ -13,7 +13,7 @@
         <div class="product-grid">
           {%- for item in search.results -%}
             {%- if item.object_type == 'product' -%}
-              {% render 'product-card', product: item %}
+              {% render 'product-card', product: item, heading_tag: 'h2' %}
             {%- else -%}
               <article class="product-card">
                 <div class="product-card__meta">

@@ -2,7 +2,20 @@
   <div class="container container--narrow">
     {% render 'breadcrumbs' %}
     <h1 class="section-title">{{ page.title }}</h1>
-    <div class="rte">{{ page.content }}</div>
+    {%- if page.content != blank -%}
+      <div class="rte">{{ page.content }}</div>
+    {%- else -%}
+      {%- assign contact_page_url = pages['contact'].url | default: '/pages/contact' -%}
+      <div class="empty-state">
+        <h2 class="empty-state__title">Studio page being prepared</h2>
+        <p class="empty-state__text">Inspect Edition 01/50 tolerances in the interactive studio or get in touch with 27700 Studio directly.</p>
+        <div class="release-sheet__actions">
+          <a href="{{ routes.root_url }}#studio" class="btn btn--solid">Inspect in 3D Studio</a>
+          <a href="{{ routes.root_url }}#specs" class="link-underline">Full specifications</a>
+          <a href="{{ contact_page_url }}" class="link-underline">Contact studio</a>
+        </div>
+      </div>
+    {%- endif -%}
   </div>
 </section>
 

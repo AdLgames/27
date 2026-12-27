@@ -1,6 +1,6 @@
 {%- liquid
   assign card_title = product.title
-  assign card_variant = product.selected_or_first_available_variant
+  assign card_heading_tag = heading_tag | default: 'h3'
   assign card_tone = 'brass'
   assign lower_title = card_title | downcase
   if lower_title contains 'copper'
@@ -53,9 +53,9 @@
 
   <div class="product-card__meta">
     <p class="eyebrow">{{ product.product_type | default: 'Watch Dial' }}</p>
-    <h3 class="product-card__title">
+    <{{ card_heading_tag }} class="product-card__title">
       <a href="{{ product.url }}">{{ card_title }}</a>
-    </h3>
+    </{{ card_heading_tag }}>
     <div class="product-card__row">
       <span class="product-card__price">{{ product.price | money }}</span>
       <span class="product-card__variants mono-meta">{{ product.variants.size }} {{ product.variants.size | pluralize: 'option', 'options' }}</span>

@@ -31,7 +31,8 @@
     <nav aria-label="Studio and policies">
       <p class="eyebrow">Studio &amp; Policies</p>
       <ul class="site-footer__links">
-        <li><a href="{{ section.settings.contact_url | default: '/pages/contact' }}">Contact</a></li>
+        {%- assign default_contact_url = pages['contact'].url | default: '/pages/contact' -%}
+        <li><a href="{{ section.settings.contact_url | default: default_contact_url }}">Contact</a></li>
         {%- for policy in shop.policies -%}
           {%- if policy != blank -%}
             <li><a href="{{ policy.url }}">{{ policy.title }}</a></li>
