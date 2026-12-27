@@ -20,7 +20,7 @@ Coding-agent context and brand rules for maintaining the 27700 Studio Shopify On
 - Keep `{{ content_for_header }}` inside `<head>` AFTER critical CSS/preloads and NEVER place `Shopify.*` inline JS above it.
 - Keep `{{ content_for_layout }}` inside `<main id="MainContent">`.
 - `templates/agents.md.liquid`, `templates/llms.txt.liquid`, and `templates/llms-full.txt.liquid` render in a restricted Liquid context: ONLY `agents` and `request` are available. Never reference `shop`, `collections`, `products`, `articles`, or `linklists` there, and never embed private emails or phone numbers.
-- Avoid unsupported root directories or extra files outside Shopify's theme structure.
+- Avoid unsupported root directories or extra files outside Shopify's theme structure (other than `.agents/skills/` for workspace agent skills, repo docs `AGENTS.md`/`DESIGN.md`, and `.shopifyignore`, which Shopify's GitHub theme sync ignores).
 - Use `structured_data` filter for Product / ProductGroup / Article JSON-LD (`product | structured_data`, `article | structured_data`). Do not duplicate `Product` schema manually.
 - In `config/settings_schema.json`, `theme_info` must define either `theme_support_url` OR `theme_support_email`, never both.
 - All images must use `image_url` + responsive `widths`/`sizes` and explicit dimensions to protect CLS.
