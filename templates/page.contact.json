@@ -1,0 +1,14 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-contact",
+      "settings": {
+        "heading": "Contact 27700 Studio",
+        "intro": "Ask about Edition 01/50 pre-orders, Seiko TMI NH34 GMT / NH35 / NH38 fitment, crystal clearance, or matched hand-set bundles."
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

@@ -50,6 +50,34 @@
       "lume_day": "Daylight",
       "lume_night": "Lume Preview",
       "drag_hint": "Drag to rotate 3D dial"
+    },
+    "contact": {
+      "name_label": "Name",
+      "name_placeholder": "Your name",
+      "email_label": "Email address",
+      "email_placeholder": "you@example.co.uk",
+      "topic_label": "Enquiry topic",
+      "topic_preorder": "Edition 01/50 pre-order",
+      "topic_fitment": "NH34 / NH35 / NH38 fitment",
+      "topic_bundle": "Matched hand-set bundle",
+      "topic_general": "General studio enquiry",
+      "build_label": "Movement & case (optional)",
+      "build_placeholder": "e.g. NH34 GMT, 39 mm case, double-domed sapphire",
+      "message_label": "Message",
+      "message_placeholder": "Share your movement, case reference, or pre-order question.",
+      "submit": "Send enquiry",
+      "success_title": "Enquiry received",
+      "success_body": "Thank you for contacting 27700 Studio. Your message has been sent and we will reply by email.",
+      "error_title": "Please check your enquiry",
+      "reference_aria": "Studio and fitment quick reference",
+      "spec_studio": "Studio",
+      "spec_diameter": "Dial diameter",
+      "spec_bore": "Centre pinion bore",
+      "spec_layout": "Dial layout",
+      "spec_pricing": "Edition 01/50 pricing",
+      "link_specs": "Full specifications",
+      "link_faq": "Builder FAQ",
+      "link_studio": "Open interactive studio"
     }
   }
 }
