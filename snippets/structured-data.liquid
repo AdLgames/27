@@ -1,22 +1,76 @@
+{%- liquid
+  assign org_id = shop.url | append: '#organization'
+  assign website_id = shop.url | append: '#website'
+  assign page_url = canonical_url | default: shop.url
+  assign webpage_id = page_url | append: '#webpage'
+  assign breadcrumb_id = page_url | append: '#breadcrumb'
+
+  assign webpage_type = 'WebPage'
+  if request.page_type == 'collection' or request.page_type == 'list-collections'
+    assign webpage_type = 'CollectionPage'
+  elsif request.page_type == 'product'
+    assign webpage_type = 'ItemPage'
+  elsif request.page_type == 'page' and page.handle == 'contact'
+    assign webpage_type = 'ContactPage'
+  elsif request.page_type == 'blog'
+    assign webpage_type = 'Blog'
+  endif
+
+  assign emit_webpage = true
+  if request.page_type == '404' or request.page_type == 'search' or request.page_type == 'cart'
+    assign emit_webpage = false
+  endif
+
+  assign emit_breadcrumb = false
+  if emit_webpage and request.page_type != 'index'
+    assign emit_breadcrumb = true
+  endif
+
+  assign resolved_webpage_name = page_title | default: '27700 Studio'
+  if request.page_type == 'collection' and collection.handle == 'all'
+    assign resolved_webpage_name = 'Catalogue'
+  endif
+
+  assign org_description = settings.seo_org_description | default: shop.description | default: '27700 Studio designs 28.5 mm British National Grid (EPSG:27700) topographic city-map watch dials for Seiko TMI NH34 GMT, NH35, and NH38 builds.'
+-%}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@graph": [
     {
       "@type": "Organization",
-      "@id": {{ shop.url | append: '#organization' | json }},
+      "@id": {{ org_id | json }},
       "name": "27700 Studio",
+      {%- if shop.name != blank and shop.name != '27700 Studio' -%}
       "alternateName": {{ shop.name | json }},
+      {%- endif -%}
       "url": {{ shop.url | json }},
-      "description": {{ settings.seo_org_description | json }}{% if settings.seo_same_as_instagram != blank %},
-      "sameAs": [{{ settings.seo_same_as_instagram | json }}]{% endif %}
+      {%- if settings.logo != blank -%}
+      "logo": {
+        "@type": "ImageObject",
+        "@id": {{ shop.url | append: '#logo' | json }},
+        "url": {{ settings.logo | image_url: width: 600 | prepend: 'https:' | json }},
+        "width": {{ settings.logo.width | json }},
+        "height": {{ settings.logo.height | json }}
+      },
+      {%- endif -%}
+      "description": {{ org_description | strip_html | strip_newlines | json }},
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "London",
+        "addressCountry": "GB"
+      }
+      {%- if settings.seo_same_as_instagram != blank -%}
+      ,"sameAs": [{{ settings.seo_same_as_instagram | json }}]
+      {%- endif -%}
     },
     {
       "@type": "WebSite",
-      "@id": {{ shop.url | append: '#website' | json }},
+      "@id": {{ website_id | json }},
       "url": {{ shop.url | json }},
       "name": "27700 Studio",
-      "publisher": { "@id": {{ shop.url | append: '#organization' | json }} },
+      "inLanguage": "en-GB",
+      "publisher": { "@id": {{ org_id | json }} },
       "potentialAction": {
         "@type": "SearchAction",
         "target": {
@@ -26,63 +80,127 @@
         "query-input": "required name=search_term_string"
       }
     }
+    {%- if emit_webpage -%}
+    ,{
+      "@type": {{ webpage_type | json }},
+      "@id": {{ webpage_id | json }},
+      "url": {{ page_url | json }},
+      "name": {{ resolved_webpage_name | json }},
+      "inLanguage": "en-GB",
+      "isPartOf": { "@id": {{ website_id | json }} },
+      "about": { "@id": {{ org_id | json }} }
+      {%- if emit_breadcrumb -%}
+      ,"breadcrumb": { "@id": {{ breadcrumb_id | json }} }
+      {%- endif -%}
+    }
+    {%- endif -%}
+    {%- if emit_breadcrumb -%}
+    ,{
+      "@type": "BreadcrumbList",
+      "@id": {{ breadcrumb_id | json }},
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": {{ shop.url | json }}
+        }
+        {%- if request.page_type == 'collection' and collection -%}
+          {%- if collection.handle == 'all' -%}
+          ,{
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Catalogue",
+            "item": {{ shop.url | append: routes.all_products_collection_url | json }}
+          }
+          {%- else -%}
+          ,{
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Catalogue",
+            "item": {{ shop.url | append: routes.all_products_collection_url | json }}
+          },{
+            "@type": "ListItem",
+            "position": 3,
+            "name": {{ collection.title | json }},
+            "item": {{ shop.url | append: collection.url | json }}
+          }
+          {%- endif -%}
+        {%- elsif request.page_type == 'list-collections' -%}
+        ,{
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Catalogue",
+          "item": {{ shop.url | append: routes.collections_url | json }}
+        }
+        {%- elsif request.page_type == 'product' and product -%}
+          {%- if collection and collection.handle != 'all' -%}
+          ,{
+            "@type": "ListItem",
+            "position": 2,
+            "name": {{ collection.title | json }},
+            "item": {{ shop.url | append: collection.url | json }}
+          }
+          {%- else -%}
+          ,{
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Catalogue",
+            "item": {{ shop.url | append: routes.all_products_collection_url | json }}
+          }
+          {%- endif -%}
+        ,{
+          "@type": "ListItem",
+          "position": 3,
+          "name": {{ product.title | json }},
+          "item": {{ shop.url | append: product.url | json }}
+        }
+        {%- elsif request.page_type == 'page' and page -%}
+        ,{
+          "@type": "ListItem",
+          "position": 2,
+          "name": {{ page.title | json }},
+          "item": {{ shop.url | append: page.url | json }}
+        }
+        {%- elsif request.page_type == 'blog' and blog -%}
+        ,{
+          "@type": "ListItem",
+          "position": 2,
+          "name": {{ blog.title | json }},
+          "item": {{ shop.url | append: blog.url | json }}
+        }
+        {%- elsif request.page_type == 'article' and article -%}
+          {%- if blog -%}
+          ,{
+            "@type": "ListItem",
+            "position": 2,
+            "name": {{ blog.title | json }},
+            "item": {{ shop.url | append: blog.url | json }}
+          },{
+            "@type": "ListItem",
+            "position": 3,
+            "name": {{ article.title | json }},
+            "item": {{ shop.url | append: article.url | json }}
+          }
+          {%- else -%}
+          ,{
+            "@type": "ListItem",
+            "position": 2,
+            "name": {{ article.title | json }},
+            "item": {{ shop.url | append: article.url | json }}
+          }
+          {%- endif -%}
+        {%- elsif page_title != blank -%}
+        ,{
+          "@type": "ListItem",
+          "position": 2,
+          "name": {{ page_title | json }},
+          "item": {{ page_url | json }}
+        }
+        {%- endif -%}
+      ]
+    }
+    {%- endif -%}
   ]
 }
 </script>
-{%- unless request.page_type == 'index' -%}
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Home",
-        "item": {{ shop.url | json }}
-      }
-      {%- if request.page_type == 'collection' and collection -%}
-      ,{
-        "@type": "ListItem",
-        "position": 2,
-        "name": {% if collection.handle == 'all' %}"Catalogue"{% else %}{{ collection.title | json }}{% endif %},
-        "item": {{ shop.url | append: collection.url | json }}
-      }
-      {%- elsif request.page_type == 'list-collections' -%}
-      ,{
-        "@type": "ListItem",
-        "position": 2,
-        "name": "Catalogue",
-        "item": {{ shop.url | append: routes.collections_url | json }}
-      }
-      {%- elsif request.page_type == 'product' and product -%}
-      ,{
-        "@type": "ListItem",
-        "position": 2,
-        "name": "Catalogue",
-        "item": {{ shop.url | append: routes.all_products_collection_url | json }}
-      },{
-        "@type": "ListItem",
-        "position": 3,
-        "name": {{ product.title | json }},
-        "item": {{ shop.url | append: product.url | json }}
-      }
-      {%- elsif request.page_type == 'page' and page -%}
-      ,{
-        "@type": "ListItem",
-        "position": 2,
-        "name": {{ page.title | json }},
-        "item": {{ shop.url | append: page.url | json }}
-      }
-      {%- elsif request.page_type == 'article' and article -%}
-      ,{
-        "@type": "ListItem",
-        "position": 2,
-        "name": {{ article.title | json }},
-        "item": {{ shop.url | append: article.url | json }}
-      }
-      {%- endif -%}
-    ]
-  }
-  </script>
-{%- endunless -%}
