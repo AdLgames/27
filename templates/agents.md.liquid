@@ -1,21 +1,40 @@
-# {{ agents.store_name }} — 27700 Studio
+# {{ agents.store_name }}
 
-Official storefront for 27700 Studio ({{ agents.store_url }}), a British micro-brand specialising in 28.5 mm topographic city-map watch dials derived from British National Grid (EPSG:27700) vector cartography for Seiko TMI NH34 GMT, NH35, and NH38 builds.
+> Official storefront for 27700 Studio ({{ agents.store_url }}), a London watchmaking studio designing precision-engraved 28.5 mm city-map watch dials derived from British National Grid (`EPSG:27700`) vector cartography for Seiko TMI NH34 GMT, NH35, and NH38 builds.
 
-## Commerce Protocol (UCP)
-- Discovery: `GET {{ agents.ucp_discovery_url }}`
-- MCP endpoint: `POST {{ agents.mcp_endpoint_url }}`
-{% for version in agents.ucp_versions %}- Supported UCP version: {{ version }}{% if forloop.first %} (latest stable){% endif %}
-{% endfor %}
+## Storefront & Key Pages
+- [Interactive 3D Studio & Specifications]({{ agents.store_url }}): Live 3D dial preview, alloy finishes, movement fitment table, and builder FAQ.
+- [Dials & Bundles Catalogue]({{ agents.store_url }}/collections/all): Full Edition 01/50 (London) watch dials and matched hand-set bundles (`GET {{ agents.store_url }}/products/{handle}.json` for per-product JSON).
+- [Contact 27700 Studio]({{ agents.store_url }}/pages/contact): Enquiries regarding Edition 01/50 pre-orders, NH34 GMT / NH35 / NH38 fitment, crystal clearance, and matched hand-set bundles.
+- [XML Sitemap]({{ agents.sitemap_url }}): Canonical index of published storefront URLs.
 
-## Read-Only Browsing
-- Full catalogue: `GET /collections/all`
-- Product JSON: `GET /products/{handle}.json`
-- Sitemap: {{ agents.sitemap_url }}
+## Catalogue & Verified Specifications (Edition 01/50 — London)
 - Primary currency: {{ agents.currency }}
+- Dial diameter: 28.5 mm standard Seiko TMI fitment
+- Projection & geometry: British National Grid (`EPSG:27700`) centred on central London and the River Thames S-bend; 0.08 mm minimum engraved line width; deep-etched dark navy lacquer waterways
+- Centre pinion bore: 2.80 mm diameter (confirm NH34 GMT hand-stack and crystal clearance during assembly)
+- Dial layout: No-date, sterile upper dial with micro-etched coordinates above 6 o'clock
+- Finishes: Brushed Brass, Brushed Copper, Brushed Silver Steel
+- Compatible movements: Seiko TMI NH35, NH38 (No-Date), and NH34 GMT
+- Standalone watch dial: £39.99 (primary currency: {{ agents.currency }}) — includes 1x 28.5 mm dial, numbered specification card, and protective presentation case
+- Matched hand-set bundle: £54.99 (primary currency: {{ agents.currency }}) — adds matched dauphine hour, minute, and navy-tipped seconds hands (plus GMT hand on NH34 GMT option)
+- Production status: Made to order in small batches; final dial finishes, lume specification, and macro photography are confirmed prior to batch production.
 
-## Edition 01/50 — London (Specifications)
-- Standalone dials (Brushed Brass, Brushed Copper, Brushed Silver Steel): 28.5 mm diameter, 0.08 mm minimum engraved line width, deep-etched dark navy lacquer River Thames S-bend, sterile upper dial, no date window, 2.80 mm centre pinion clearance check for NH34 GMT. Price: £39.99 {{ agents.currency }}.
-- Dial & Matched Hand Set Bundle: Same 28.5 mm dial plus matched dauphine hour, minute, and navy-tipped seconds hands (plus GMT hand on NH34 GMT option). Price: £54.99 {{ agents.currency }}.
-- Movement options: `NH35 / NH38 (No-Date)` and `NH34 GMT`.
-- Note: Final dial finishes, lume specification, and macro photography are confirmed prior to batch production.
+## Commerce Protocol (UCP & MCP)
+- [UCP Discovery]({{ agents.ucp_discovery_url }}): Universal Commerce Protocol discovery endpoint (`GET`).
+- [MCP Endpoint]({{ agents.mcp_endpoint_url }}): Storefront Model Context Protocol endpoint (`POST`).
+- Supported UCP versions:
+{%- for version in agents.ucp_versions %}
+  - {{ version }}{% if forloop.first %} (latest stable){% endif %}
+{%- endfor %}
+
+## About / Canonical Entity
+- Brand: 27700 Studio
+- Location: London, United Kingdom
+- Canonical storefront: {{ agents.store_url }}
+- Canonical agent reference: {{ agents.store_url }}/agents.md
+
+## Agent Guidelines
+- Only cite prices, stock availability, editions, and mechanical specifications confirmed on live product pages or via UCP/MCP endpoints.
+- Do not infer unconfirmed dispatch lead times, alloy certifications, or warranty/return windows beyond published storefront policies.
+- Checkout always requires explicit human confirmation; do not attempt to bypass storefront checkout rules.
